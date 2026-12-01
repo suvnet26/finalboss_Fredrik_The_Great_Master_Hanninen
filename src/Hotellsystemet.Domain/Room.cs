@@ -1,6 +1,3 @@
 ﻿namespace Hotellsystemet.Domain;
 
-public class Class1
-{
-
-}
+public class Room { }
