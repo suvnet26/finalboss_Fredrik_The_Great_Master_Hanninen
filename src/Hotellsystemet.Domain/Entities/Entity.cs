@@ -1,7 +1,7 @@
 namespace Hotellsystemet.Domain.Entities
 {
-    internal abstract class Entity
-    {
-        internal int Id { get; private set; }
-    }
+  internal abstract class Entity
+  {
+    internal int Id { get; private set; }
+  }
 }
