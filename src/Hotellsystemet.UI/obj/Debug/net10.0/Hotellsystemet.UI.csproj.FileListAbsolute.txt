@@ -1,0 +1,14 @@
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\bin\Debug\net10.0\Hotellsystemet.UI.exe
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\bin\Debug\net10.0\Hotellsystemet.UI.deps.json
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\bin\Debug\net10.0\Hotellsystemet.UI.runtimeconfig.json
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\bin\Debug\net10.0\Hotellsystemet.UI.dll
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\bin\Debug\net10.0\Hotellsystemet.UI.pdb
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\obj\Debug\net10.0\Hotellsystemet.UI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\obj\Debug\net10.0\Hotellsystemet.UI.AssemblyInfoInputs.cache
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\obj\Debug\net10.0\Hotellsystemet.UI.AssemblyInfo.cs
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\obj\Debug\net10.0\Hotellsystemet.UI.csproj.CoreCompileInputs.cache
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\obj\Debug\net10.0\Hotellsystemet.UI.dll
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\obj\Debug\net10.0\refint\Hotellsystemet.UI.dll
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\obj\Debug\net10.0\Hotellsystemet.UI.pdb
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\obj\Debug\net10.0\Hotellsystemet.UI.genruntimeconfig.cache
+C:\Users\OWNER\suvnet\OOP1\Hotellsystemet\src\Hotellsystemet.UI\obj\Debug\net10.0\ref\Hotellsystemet.UI.dll
