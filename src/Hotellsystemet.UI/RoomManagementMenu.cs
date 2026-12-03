@@ -19,6 +19,7 @@ public class RoomManagementMenu : IMenuOption
       switch (menuChoice)
       {
         case 1:
+          BookRoom();
           break;
       }
     }
