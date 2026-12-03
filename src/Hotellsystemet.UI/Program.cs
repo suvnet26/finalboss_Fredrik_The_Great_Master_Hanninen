@@ -1,1 +1,6 @@
-﻿Console.WriteLine("Hello, World!");
+﻿namespace Hotellsystemet.UI;
+
+internal static class Program
+{
+  internal static void Main() { }
+}
