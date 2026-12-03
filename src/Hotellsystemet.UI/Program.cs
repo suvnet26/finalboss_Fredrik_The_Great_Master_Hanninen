@@ -2,5 +2,9 @@
 
 internal static class Program
 {
-  internal static void Main() { }
+  internal static void Main()
+  {
+    MainMenu mainMenu = new();
+    mainMenu.Run();
+  }
 }
