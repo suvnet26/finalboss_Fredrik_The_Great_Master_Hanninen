@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Hotellsystemet.UI",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "dotnet-build-ui",
+      "program": "${workspaceFolder}/src/Hotellsystemet.UI/bin/Debug/net10.0/Hotellsystemet.UI.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Hotellsystemet.UI",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}
