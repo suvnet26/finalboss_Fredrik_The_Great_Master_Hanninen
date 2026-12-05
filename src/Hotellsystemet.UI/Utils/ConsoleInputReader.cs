@@ -12,6 +12,20 @@ internal static class ConsoleInputReader
     return userInput.Trim();
   }
 
+  public static string ReadNonEmptyText(string prompt)
+  {
+    while (true)
+    {
+      string userInput = ReadLine(prompt);
+      if (userInput != "")
+      {
+        return userInput;
+      }
+
+      Console.WriteLine("Det här fältet kan inte vara tomt");
+    }
+  }
+
   public static int ReadIntRange()
   {
     while (true)
