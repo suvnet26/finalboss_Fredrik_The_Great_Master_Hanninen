@@ -16,3 +16,13 @@
 * Det får aldrig finnas två rum med samma `RoomNumber` vars aktiva perioder (`ActiveFrom`–`ActiveTo`) överlappar varandra (så hotellet inte säljer två olika rum 101 samtidigt).
 * `IsPaid` på `Booking` behålls för att stödja förskottsbetalning; vid utcheckning valideras att betalning är gjord innan bokningen kan slutföras.
 * `Booking.Status` har värdena `Confirmed`, `Completed` och `Cancelled` (in- och utcheckning spåras via `CheckInDate`/`CheckoutDate` på `RoomToBooking` för att undvika dubbellagring).
+
+## Avgränsningar
+
+- **Inputvalidering:** Alla inputfält (t.ex. `phoneNumber`) valideras inte fullt ut på grund av tidsbegränsning. Fokus ligger på att implementera och testa centrala valideringar (t.ex. menyval, datum och domänregler) för att visa principen och arkitekturen.
+
+## AI-användning
+
+- **Dokumentation och struktur:** AI har främst använts som skriv- och struktureringsstöd för dokumentation — t.ex. genom att ge explicita instruktioner som _"lägg in designbeslut om avgränsningar för validering..."_, _"lägg in designbeslut för..."_ eller _"lägg in affärsregel i dokumentation för..."_. Alla beslut, regler och allt innehåll är helt och hållet mina egna, inte förslag genererade av AI.
+- **Designmönster och kodstil:** Arkitektur, designmönster och kodstil bygger till största del på egna anteckningar från lektionerna samt kodexempel från SUVNET och SUVNET Klassrum.
+- **Felsökning:** I vissa fall har AI använts som bollplank för att snabbare hitta syntaxfel och kompilatorfel när jag kört fast.
