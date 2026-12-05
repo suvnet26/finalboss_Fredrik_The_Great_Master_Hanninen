@@ -65,3 +65,4 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ### Input-validering
 - [ ] **[UI]** `ReadIntRange(int min, int max)` måste alltid returnera en giltig `int` inom intervallet `min <= value && value <= max`. Om användaren skriver något som inte är ett heltal (eller ligger utanför intervallet) ska ett tydligt felmeddelande visas och användaren får försöka igen.
+- [ ] **[UI]** `ReadDate(string prompt)` måste alltid returnera en giltig `DateOnly` i exakt format `yyyy-MM-dd` (`CultureInfo.InvariantCulture`, `DateTimeStyles.None`). Om användaren skriver ett ogiltigt datum eller fel format ska ett tydligt felmeddelande visas och användaren får försöka igen.
