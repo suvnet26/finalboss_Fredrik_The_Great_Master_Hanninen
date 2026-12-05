@@ -1,3 +1,4 @@
+using Hotellsystemet.Application.Services;
 using Hotellsystemet.Domain.Entities;
 using Hotellsystemet.UI.interfaces;
 using Hotellsystemet.UI.Utils;
@@ -7,6 +8,10 @@ namespace Hotellsystemet.UI;
 public class RoomManagementMenu : IMenuOption
 {
   public string Title { get; } = "Rumshantering";
+
+  private readonly RoomTypeService _roomTypeService = new();
+
+  private readonly RoomService _roomService = new();
 
   public void Run()
   {
@@ -29,19 +34,36 @@ public class RoomManagementMenu : IMenuOption
   private void CreateNewBooking()
   {
     //välj period
+    Console.WriteLine("Ange önskad inchecksdatum");
     DateOnly fromDate = ConsoleInputReader.ReadDate("Checkin date");
 
+    Console.WriteLine("Ange önskad utchecksdatum");
     DateOnly toDate = ConsoleInputReader.ReadDate("Checkout date");
 
     //välj rumstyp _RoomTypeService
-    // List<RoomType>roomTypes=_roomTypeService.FetchAllRoomTypes();
-    // for (int i = 0; i < roomTypes; i++)
-    // {
-    //   Console.WriteLine($"{i + 1}: {roomTypes[i].Name}");
-    // }
+    List<RoomType> roomTypes = _roomTypeService.FetchAllRoomTypes();
+
+    Console.WriteLine("Ange önskad rumstyp");
+    for (int i = 0; i < roomTypes.Count; i++)
+    {
+      Console.WriteLine($"{i + 1}: {roomTypes[i].Name}");
+    }
 
     int menuChoice = ConsoleInputReader.ReadIntRange();
+
     //lediga rum?
+    List<Room> rooms = _roomService.FetchAvailableRooms(
+      fromDate,
+      toDate,
+      roomTypes[menuChoice - 1].Id
+    );
+
+    for (int i = 0; i < rooms.Count; i++)
+    {
+      Console.WriteLine($"{rooms[i].RoomNr}");
+    }
+
+    ConsoleInputReader.WaitForAnyKey();
 
     //rummet hålls direkt och kan inte bokas av någon annan
 
