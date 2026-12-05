@@ -1,3 +1,4 @@
+using Hotellsystemet.Domain.Entities;
 using Hotellsystemet.UI.interfaces;
 using Hotellsystemet.UI.Utils;
 
@@ -19,11 +20,33 @@ public class RoomManagementMenu : IMenuOption
       switch (menuChoice)
       {
         case 1:
-          BookRoom();
+          CreateNewBooking();
           break;
       }
     }
   }
 
-  private void BookRoom() { }
+  private void CreateNewBooking()
+  {
+    //välj period
+    DateOnly fromDate = ConsoleInputReader.ReadDate("Checkin date");
+
+    DateOnly toDate = ConsoleInputReader.ReadDate("Checkout date");
+
+    //välj rumstyp _RoomTypeService
+    // List<RoomType>roomTypes=_roomTypeService.FetchAllRoomTypes();
+    // for (int i = 0; i < roomTypes; i++)
+    // {
+    //   Console.WriteLine($"{i + 1}: {roomTypes[i].Name}");
+    // }
+
+    int menuChoice = ConsoleInputReader.ReadIntRange();
+    //lediga rum?
+
+    //rummet hålls direkt och kan inte bokas av någon annan
+
+    //kunduppgifter
+
+    //spara bokning
+  }
 }
