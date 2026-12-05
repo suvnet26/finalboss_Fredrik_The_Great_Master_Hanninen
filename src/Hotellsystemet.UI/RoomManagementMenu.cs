@@ -13,6 +13,8 @@ public class RoomManagementMenu : IMenuOption
 
   private readonly RoomService _roomService = new();
 
+  private readonly BookingService _bookingService = new();
+
   public void Run()
   {
     while (true)
@@ -63,12 +65,19 @@ public class RoomManagementMenu : IMenuOption
       Console.WriteLine($"{rooms[i].RoomNr}");
     }
 
-    ConsoleInputReader.WaitForAnyKey();
-
     //rummet hålls direkt och kan inte bokas av någon annan
 
     //kunduppgifter
+    string firstName = ConsoleInputReader.ReadNonEmptyText("Skriv in förnamn: ");
+    string lastName = ConsoleInputReader.ReadNonEmptyText("Skriv in efternamn: ");
+    string phoneNumber = ConsoleInputReader.ReadNonEmptyText("Skriv in telefonnummer: ");
+    string email = ConsoleInputReader.ReadNonEmptyText("Skriv in email:");
+
+    Booking booking = new(firstName, lastName, phoneNumber, email, 0m, false);
 
     //spara bokning
+    _bookingService.CreateBooking(booking);
+
+    ConsoleInputReader.WaitForAnyKey();
   }
 }
