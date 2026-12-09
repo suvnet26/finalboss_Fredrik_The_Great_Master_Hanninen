@@ -8,6 +8,7 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 ## Domänregler
 
 ### `RoomType`
+
 - [ ] **[Domain]** `Name` får inte vara tom (`!string.IsNullOrWhiteSpace(Name)`).
 - [ ] **[Domain]** `Price` måste vara större än 0 (`Price > 0`).
 - [ ] **[Domain]** `Capacity` måste vara minst 1 (`Capacity >= 1`).
@@ -15,6 +16,7 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 ---
 
 ### `Room`
+
 - [ ] **[Domain]** `RoomNr` får inte vara tom (`!string.IsNullOrWhiteSpace(RoomNr)`).
 - [ ] **[Domain]** `ActiveFrom` är alltid satt (`DateOnly`); `ActiveTo` är valfritt (`DateOnly?`, där `null` betyder öppet tillsvidare).
 - [ ] **[Domain]** Om `ActiveTo` har värde måste `ActiveTo >= ActiveFrom`.
@@ -30,20 +32,22 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 ---
 
 ### `RoomToBooking`
+
 - [ ] **[Domain]** Minst en natt: `ToDate > FromDate`.
 - [ ] **[Domain]** Vistelsetider: incheckning från `FromDate` kl. **15:00**, utcheckning senast `ToDate` kl. **12:00**.
-- [ ] **[Domain]** **Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen). Sätts till `DateTime.Now`.
-- [ ] **[Domain]** **Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null && CheckoutDate == null` (måste ha en aktiv incheckning först). Sätts till `DateTime.Now`.
+- [ ] **[Domain]** **Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen) och `CheckInDate` får inte vara innan `FromDate` (`DateOnly.FromDateTime(checkInDate) >= FromDate`). Sätts till `DateTime.Now`.
+- [ ] **[Domain]** **Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null && CheckoutDate == null` (måste ha en aktiv incheckning först) och `CheckoutDate >= CheckInDate`. Sätts till `DateTime.Now`.
 - [ ] **[Service / SQL]** **Ingen dubbelbokning:** Två aktiva `RoomToBooking` för samma `RoomId` får inte överlappa:
   ```csharp
   // Krock (otillåtet):
   existing.FromDate < newToDate && existing.ToDate > newFromDate
   ```
-  *(Notera: `existing.ToDate == newFromDate` är **tillåtet** eftersom föregående gäst checkar ut kl. 12:00 och nästa checkar in kl. 15:00.)*
+  _(Notera: `existing.ToDate == newFromDate` är **tillåtet** eftersom föregående gäst checkar ut kl. 12:00 och nästa checkar in kl. 15:00.)_
 
 ---
 
 ### `Booking`
+
 - [ ] **[Domain]** `Email` får inte vara tom och måste ha giltigt e-postformat.
 - [ ] **[Domain]** `TotalPrice` måste vara `>= 0` och sparas som ögonblicksbild vid bokningstillfället (så framtida prisändringar på `RoomType` inte påverkar befintliga bokningar).
 - [ ] **[Domain]** En bokning måste innehålla minst en kopplad `RoomToBooking`.
@@ -54,6 +58,7 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 ---
 
 ### `Review`
+
 - [ ] **[Domain]** `Grade` måste ligga inom giltigt betygsintervall (t.ex. `1 <= Grade && Grade <= 5`).
 - [ ] **[Domain]** `Description` är valfri (`null` tillåtet).
 - [ ] **[Domain]** `CreatedAt` sätts automatiskt när recensionen skapas (`DateTime.Now` / `DateTime.UtcNow`).
@@ -64,5 +69,6 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 ## UI-regler
 
 ### Input-validering
+
 - [ ] **[UI]** `ReadIntRange(int min, int max)` måste alltid returnera en giltig `int` inom intervallet `min <= value && value <= max`. Om användaren skriver något som inte är ett heltal (eller ligger utanför intervallet) ska ett tydligt felmeddelande visas och användaren får försöka igen.
 - [ ] **[UI]** `ReadDate(string prompt)` måste alltid returnera en giltig `DateOnly` i exakt format `yyyy-MM-dd` (`CultureInfo.InvariantCulture`, `DateTimeStyles.None`). Om användaren skriver ett ogiltigt datum eller fel format ska ett tydligt felmeddelande visas och användaren får försöka igen.
