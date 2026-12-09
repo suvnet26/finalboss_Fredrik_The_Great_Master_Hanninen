@@ -1,83 +1,4 @@
-USE yh_fredrik_Hotellsystemet;
 
-DROP TABLE IF EXISTS Review;
-DROP TABLE IF EXISTS AddOnToRoomToBooking;
-DROP TABLE IF EXISTS RoomToBooking;
-DROP TABLE IF EXISTS Booking;
-DROP TABLE IF EXISTS AddOn;
-DROP TABLE IF EXISTS Room;
-DROP TABLE IF EXISTS RoomType;
-
-CREATE TABLE IF NOT EXISTS RoomType (
-  Id INT AUTO_INCREMENT PRIMARY KEY,
-  Name VARCHAR(128) NOT NULL,
-  Description TEXT NOT NULL,
-  Price DECIMAL(10,2) NOT NULL,
-  Capacity INT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS Room (
-  Id INT AUTO_INCREMENT PRIMARY KEY,
-  RoomTypeId INT NOT NULL,
-  RoomNr VARCHAR(128) NOT NULL,
-  ActiveFrom DATE NOT NULL,
-  ActiveTo DATE,
-  CONSTRAINT FK_Room_RoomTypeId FOREIGN KEY (RoomTypeId) REFERENCES RoomType(Id)
-);
-
-CREATE TABLE IF NOT EXISTS AddOn (
-  Id INT AUTO_INCREMENT PRIMARY KEY,
-  Category VARCHAR(128) NOT NULL,
-  Name VARCHAR(128) NOT NULL,
-  Description TEXT,
-  Price DECIMAL(10,2) NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS Booking (
-  Id INT AUTO_INCREMENT PRIMARY KEY,
-  FirstName VARCHAR(128) NOT NULL,
-  LastName VARCHAR(128) NOT NULL,
-  PhoneNumber VARCHAR(128) NOT NULL,
-  Email VARCHAR(128) NOT NULL,
-  TotalPrice DECIMAL(10,2) NOT NULL,
-  IsPaid BOOL NOT NULL,
-  Status VARCHAR(128) NOT NULL,
-  CreatedAt DATETIME NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS RoomToBooking (
-  Id INT AUTO_INCREMENT PRIMARY KEY,
-  BookingId INT NOT NULL,
-  RoomId INT NOT NULL,
-  FromDate DATE NOT NULL,
-  ToDate DATE NOT NULL,
-  CheckInDate DATETIME,
-  CheckOutDate DATETIME,
-  CONSTRAINT FK_RoomToBooking_RoomId FOREIGN KEY (RoomId) REFERENCES Room(Id),
-  CONSTRAINT FK_RoomToBooking_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id)
-);
-
-CREATE TABLE IF NOT EXISTS AddOnToRoomToBooking (
-  Id INT AUTO_INCREMENT PRIMARY KEY,
-  RoomToBookingId INT NOT NULL,
-  AddOnId INT NOT NULL,
-  Quantity INT NOT NULL,
-  PriceAtBooking DECIMAL(10,2) NOT NULL,
-  CreatedAt DATETIME NOT NULL,
-  CONSTRAINT FK_AddOnToRoomToBooking_RoomToBookingId FOREIGN KEY (RoomToBookingId) REFERENCES RoomToBooking(Id),
-  CONSTRAINT FK_AddOnToRoomToBooking_AddOnId FOREIGN KEY (AddOnId) REFERENCES AddOn(Id)
-);
-
-CREATE TABLE IF NOT EXISTS Review (
-  BookingId INT PRIMARY KEY,
-  Grade INT NOT NULL,
-  Description TEXT,
-  CreatedAt DATETIME NOT NULL,
-  CONSTRAINT FK_Review_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id)
-);
-
-START TRANSACTION;
-      
 INSERT INTO RoomType (Name, Description, Price, Capacity) VALUES
   ('Single', 'Enkelrum med en säng och skrivbord', 1200, 1),
   ('Double', 'Dubbelrum med två sängar och balkong', 1800, 2),
@@ -1232,4 +1153,3 @@ INSERT INTO Review (BookingId, Grade, Description, CreatedAt) VALUES
   (208, 5, 'Allt var skinande rent och frukosten var magisk.', '2026-05-10 14:45:00'),
   (210, 5, NULL, '2026-02-28 18:15:00');
 
-COMMIT;

@@ -1,0 +1,78 @@
+DROP TABLE IF EXISTS Review;
+DROP TABLE IF EXISTS AddOnToRoomToBooking;
+DROP TABLE IF EXISTS RoomToBooking;
+DROP TABLE IF EXISTS Booking;
+DROP TABLE IF EXISTS AddOn;
+DROP TABLE IF EXISTS Room;
+DROP TABLE IF EXISTS RoomType;
+
+CREATE TABLE IF NOT EXISTS RoomType(
+Id INT AUTO_INCREMENT PRIMARY KEY,
+Name VARCHAR(128) NOT NULL ,
+Description text NOT NULL,
+Price DECIMAL NOT NULL,
+Capacity INT NOT NULL);
+
+CREATE TABLE IF NOT EXISTS Room(
+Id INT AUTO_INCREMENT PRIMARY KEY ,
+RoomTypeId INT NOT NULL,
+RoomNr varchar(128) NOT NULL,
+ActiveFrom DATE NOT NULL,
+ActiveTo DATE,
+CONSTRAINT FK_Room_RoomTypeId FOREIGN KEY (RoomTypeId)
+REFERENCES RoomType(id)
+);
+
+CREATE TABLE IF NOT EXISTS AddOn(
+Id int AUTO_INCREMENT PRIMARY KEY ,
+Category varchar(128) NOT NULL ,
+Name varchar(128) NOT NULL ,
+Description text,
+Price decimal NOT NULL);
+
+CREATE TABLE IF NOT EXISTS Booking(
+Id INT AUTO_INCREMENT PRIMARY KEY ,
+FirstName varchar(128) NOT NULL ,
+LastName varchar(128) NOT NULL ,
+PhoneNumber varchar(128) NOT NULL ,
+Email varchar(128) NOT NULL ,
+TotalPrice decimal NOT NULL ,
+IsPaid bool NOT NULL ,
+Status varchar(128) NOT NULL ,
+CreatedAt datetime NOT NULL );
+
+CREATE TABLE IF NOT EXISTS RoomToBooking(
+Id INT AUTO_INCREMENT PRIMARY KEY ,
+BookingId INT NOT NULL ,
+RoomId INT NOT NULL ,
+FromDate DATE NOT NULL ,
+ToDate DATE NOT NULL,
+CheckInDate DATETIME,
+CheckOutDate DATETIME,
+CONSTRAINT FK_RoomToBooking_RoomId FOREIGN KEY (RoomId)
+REFERENCES Room(Id),
+CONSTRAINT FK_RoomToBooking_BookingId FOREIGN KEY (BookingId)
+REFERENCES Booking(Id)
+);
+
+CREATE TABLE IF NOT EXISTS AddOnToRoomToBooking(
+Id int AUTO_INCREMENT PRIMARY KEY,
+RoomToBookingId int NOT NULL ,
+AddOnId int NOT NULL ,
+Quantity int NOT NULL ,
+PriceAtBooking decimal NOT NULL ,
+CreatedAt datetime NOT NULL ,
+CONSTRAINT FK_AddOnToRoomToBooking_RoomToBookingId FOREIGN KEY (RoomToBookingId)
+REFERENCES RoomToBooking(Id),
+CONSTRAINT FK_AddOnToRoomToBooking_AddOnId FOREIGN KEY (AddOnId)
+REFERENCES AddOn(Id)
+);
+
+CREATE TABLE IF NOT EXISTS Review(
+BookingId INT PRIMARY KEY ,
+Grade INT NOT NULL ,
+Description text,
+CreatedAt DATETIME NOT NULL ,
+CONSTRAINT FK_Review_BookingId  FOREIGN KEY  (BookingId)
+REFERENCES Booking(Id)
+);

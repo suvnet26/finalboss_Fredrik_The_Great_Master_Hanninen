@@ -5,9 +5,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
     <PackageReference Include="DotNetEnv" Version="3.2.0" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
+
+    <ItemGroup>
+      <None Include="Sql\*.sql"
+      CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>  
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
