@@ -17,7 +17,7 @@ public class BookingTest
   [InlineData("")]
   [InlineData(" ")]
   [InlineData(null)]
-  public void Constructor_ShouldThrow_WhenFirstNameIsNullOrWhitespace(string? invalidName)
+  public void Constructor_ShouldThrow_When_FirstName_IsNullOrWhitespace(string? invalidName)
   {
     //Act & Assert
     Assert.Throws<ArgumentException>(() =>
@@ -38,7 +38,7 @@ public class BookingTest
   [InlineData("")]
   [InlineData(" ")]
   [InlineData(null)]
-  public void Constructor_ShouldThrow_WhenLastNameIsNullOrWhitespace(string? invalidName)
+  public void Constructor_ShouldThrow_When_LastName_IsNullOrWhitespace(string? invalidName)
   {
     //Act & Assert
     Assert.Throws<ArgumentException>(() =>
