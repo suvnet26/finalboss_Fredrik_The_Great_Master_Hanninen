@@ -58,13 +58,33 @@ public class BookingTest
   [Theory]
   [InlineData("1")]
   [InlineData("Anna1")]
-  public void FirstName_Cannot_Include_Numbers(string invalidName)
+  public void Constructor_ShouldThrow_When_FirstName_Include_Numbers(string invalidName)
   {
     //Act & Assert
     Assert.Throws<ArgumentException>(() =>
       new Booking(
         firstName: invalidName,
         lastName: ValidLastName,
+        phoneNumber: ValidPhoneNumber,
+        email: ValidEmail,
+        totalPrice: ValidTotalPrice,
+        isPaid: ValidIsPaid,
+        status: ValidStatus
+      )
+    );
+  }
+
+  //LastName får inte innehålla siffror
+  [Theory]
+  [InlineData("1")]
+  [InlineData("Anna1")]
+  public void Constructor_ShouldThrow_When_LastName_Include_Numbers(string invalidName)
+  {
+    //Act & Assert
+    Assert.Throws<ArgumentException>(() =>
+      new Booking(
+        firstName: ValidFirstName,
+        lastName: invalidName,
         phoneNumber: ValidPhoneNumber,
         email: ValidEmail,
         totalPrice: ValidTotalPrice,
