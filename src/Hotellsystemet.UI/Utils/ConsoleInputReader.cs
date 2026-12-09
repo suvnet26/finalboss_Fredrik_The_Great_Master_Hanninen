@@ -14,9 +14,9 @@ internal static class ConsoleInputReader
 
   public static string ReadNonEmptyText(string prompt)
   {
+    string userInput = ReadLine(prompt);
     while (true)
     {
-      string userInput = ReadLine(prompt);
       if (userInput != "")
       {
         return userInput;

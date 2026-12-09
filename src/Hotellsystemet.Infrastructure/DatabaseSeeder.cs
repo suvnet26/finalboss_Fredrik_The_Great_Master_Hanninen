@@ -9,7 +9,7 @@ public static class DatabaseSeeder
 {
   public static void Seed()
   {
-    Env.Load();
+    Env.TraversePath().Load();
 
     string _connectionString =
       Environment.GetEnvironmentVariable("CONNECTION_STRING")
