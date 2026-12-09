@@ -44,7 +44,27 @@ public class BookingTest
     Assert.Throws<ArgumentException>(() =>
       new Booking(
         firstName: ValidFirstName,
-        lastName: invalidName,
+        lastName: invalidName!,
+        phoneNumber: ValidPhoneNumber,
+        email: ValidEmail,
+        totalPrice: ValidTotalPrice,
+        isPaid: ValidIsPaid,
+        status: ValidStatus
+      )
+    );
+  }
+
+  //FirstName får inte innehålla siffror
+  [Theory]
+  [InlineData("1")]
+  [InlineData("Anna1")]
+  public void FirstName_Cannot_Include_Numbers(string invalidName)
+  {
+    //Act & Assert
+    Assert.Throws<ArgumentException>(() =>
+      new Booking(
+        firstName: invalidName,
+        lastName: ValidLastName,
         phoneNumber: ValidPhoneNumber,
         email: ValidEmail,
         totalPrice: ValidTotalPrice,
