@@ -4,9 +4,9 @@ using MySql.Data.MySqlClient;
 
 namespace Hotellsystemet.Infrastructure;
 
-internal static class DatabaseSeeder
+public static class DatabaseSeeder
 {
-  internal static void Seed()
+  public static void Seed()
   {
     Env.Load();
 
