@@ -1,4 +1,5 @@
 ﻿using System.Data;
+using Dapper;
 using DotNetEnv;
 using MySql.Data.MySqlClient;
 
@@ -18,6 +19,29 @@ public static class DatabaseSeeder
     using (IDbConnection connection = new MySqlConnection(_connectionString))
     {
       connection.Open();
+
+      string schemaPath = Path.Combine(AppContext.BaseDirectory, "Sql", "schema.sql");
+      string schemaSql = File.ReadAllText(schemaPath);
+      connection.Execute(schemaSql);
+
+      using (IDbTransaction transaction = connection.BeginTransaction())
+      {
+        try
+        {
+          string sqlPath = Path.Combine(AppContext.BaseDirectory, "Sql", "seed_data.sql");
+          string seedSql = File.ReadAllText(sqlPath);
+
+          connection.Execute(seedSql, transaction: transaction);
+
+          transaction.Commit();
+        }
+        catch
+        {
+          transaction.Rollback();
+          throw;
+        }
+      }
+      connection.Close();
     }
   }
 }
