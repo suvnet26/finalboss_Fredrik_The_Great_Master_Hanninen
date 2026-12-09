@@ -5,7 +5,7 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ---
 
-## Domänregler
+## Domain Invariants (Domänregler)
 
 ### `RoomType`
 
@@ -53,7 +53,6 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 - [ ] **[Domain]** En bokning måste innehålla minst en kopplad `RoomToBooking`.
 - [ ] **[Domain]** `Status` har värdena `Confirmed`, `Completed` eller `Cancelled` (börjar som `Confirmed`).
 - [ ] **[Domain]** `IsPaid` stödjer förskottsbetalning; betalning valideras vid utcheckning och `Status` kan endast sättas till `Completed` när `IsPaid == true` (och utcheckning är genomförd).
-- [ ] **[Service]** Tillfälliga reservationer under pågående bokningsflöde hålls i minnet och sparas inte i databasen förrän bokningen slutförs.
 
 ---
 
@@ -66,9 +65,12 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ---
 
-## UI-regler
+## Övriga applikations- och UI-regler
 
-### Input-validering
+### Applikationsflöde
+- [ ] **[Service]** Tillfälliga reservationer under pågående bokningsflöde hålls i minnet och sparas inte i databasen förrän bokningen slutförs.
+
+### Input-validering (UI)
 
 - [ ] **[UI]** `ReadIntRange(int min, int max)` måste alltid returnera en giltig `int` inom intervallet `min <= value && value <= max`. Om användaren skriver något som inte är ett heltal (eller ligger utanför intervallet) ska ett tydligt felmeddelande visas och användaren får försöka igen.
 - [ ] **[UI]** `ReadDate(string prompt)` måste alltid returnera en giltig `DateOnly` i exakt format `yyyy-MM-dd` (`CultureInfo.InvariantCulture`, `DateTimeStyles.None`). Om användaren skriver ett ogiltigt datum eller fel format ska ett tydligt felmeddelande visas och användaren får försöka igen.
