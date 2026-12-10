@@ -37,6 +37,7 @@ public partial class Booking(
     return totalPrice;
   }
 
+  // Kräver formatet något@något.något (utan mellanslag eller extra @)
   [GeneratedRegex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
   private static partial Regex EmailRegex();
 
