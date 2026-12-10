@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace Hotellsystemet.Domain.Entities;
 
 public enum Status
@@ -7,7 +9,7 @@ public enum Status
   Cancelled,
 }
 
-public class Booking(
+public partial class Booking(
   string firstName,
   string lastName,
   string phoneNumber,
@@ -17,16 +19,43 @@ public class Booking(
   Status status = Status.Confirmed
 ) : Entity
 {
-  public string FirstName { get; } = ValidateName(firstName, nameof(firstName));
+  public string FirstName { get; } = ValidateRequiredText(firstName, nameof(firstName));
 
-  public string LastName { get; } = ValidateName(lastName, nameof(lastName));
+  public string LastName { get; } = ValidateRequiredText(lastName, nameof(lastName));
   public string PhoneNumber { get; } = phoneNumber;
-  public string Email { get; } = email;
-  public decimal TotalPrice { get; } = totalPrice;
+  public string Email { get; } = ValidateEmail(email, nameof(email));
+  public decimal TotalPrice { get; } = ValidateTotalPrice(totalPrice, nameof(totalPrice));
   public bool IsPaid { get; } = isPaid;
   public Status Status { get; } = status;
 
-  private static string ValidateName(string name, string paramName)
+  private static decimal ValidateTotalPrice(decimal totalPrice, string paramName)
+  {
+    if (totalPrice < 0)
+    {
+      throw new ArgumentException("Cannot be less than 0", paramName);
+    }
+    return totalPrice;
+  }
+
+  [GeneratedRegex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
+  private static partial Regex EmailRegex();
+
+  private static string ValidateEmail(string email, string paramName)
+  {
+    if (string.IsNullOrWhiteSpace(email))
+    {
+      throw new ArgumentException("cannot be empty", paramName);
+    }
+
+    if (!EmailRegex().IsMatch(email.Trim()))
+    {
+      throw new ArgumentException("Invalid email format", paramName);
+    }
+
+    return email.Trim();
+  }
+
+  private static string ValidateRequiredText(string name, string paramName)
   {
     if (string.IsNullOrWhiteSpace(name))
     {

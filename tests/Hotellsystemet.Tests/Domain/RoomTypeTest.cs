@@ -9,6 +9,25 @@ public class RoomTypeTest
   private const decimal ValidPrice = 1200m;
   private const int ValidCapacity = 1;
 
+  //Pris får inte vara negativt
+  [Fact]
+  public void Constructor_ShouldThrow_When_Price_Is_Negative()
+  {
+    //Arrange
+    decimal invalidPrice = -0.9m;
+
+    //Act & Assert
+    ArgumentException ex = Assert.Throws<ArgumentException>(() =>
+      new RoomType(
+        name: ValidName,
+        description: ValidDescription,
+        price: invalidPrice,
+        capacity: ValidCapacity
+      )
+    );
+    Assert.Equal("price", ex.ParamName);
+  }
+
   //Namnet får inte vara tomt
   [Theory]
   [InlineData("")]

@@ -9,8 +9,8 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ### `RoomType`
 
-- [ ] **[Domain]** `Name` får inte vara tom (`!string.IsNullOrWhiteSpace(Name)`).
-- [ ] **[Domain]** `Price` måste vara större än 0 (`Price > 0`).
+- [x ] **[Domain]** `Name` får inte vara tom (`!string.IsNullOrWhiteSpace(Name)`).
+- [ x ] **[Domain]** `Price` måste vara större än 0 (`Price > 0`).
 - [ ] **[Domain]** `Capacity` måste vara minst 1 (`Capacity >= 1`).
 
 ---
@@ -48,8 +48,8 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ### `Booking`
 
-- [ ] **[Domain]** `Email` får inte vara tom och måste ha giltigt e-postformat.
-- [ ] **[Domain]** `TotalPrice` måste vara `>= 0` och sparas som ögonblicksbild vid bokningstillfället (så framtida prisändringar på `RoomType` inte påverkar befintliga bokningar).
+- [x ] **[Domain]** `Email` får inte vara tom och måste ha giltigt e-postformat.
+- [ x] **[Domain]** `TotalPrice` måste vara `>= 0` och sparas som ögonblicksbild vid bokningstillfället (så framtida prisändringar på `RoomType` inte påverkar befintliga bokningar).
 - [ ] **[Domain]** En bokning måste innehålla minst en kopplad `RoomToBooking`.
 - [ ] **[Domain]** `Status` har värdena `Confirmed`, `Completed` eller `Cancelled` (börjar som `Confirmed`).
 - [ ] **[Domain]** `IsPaid` stödjer förskottsbetalning; betalning valideras vid utcheckning och `Status` kan endast sättas till `Completed` när `IsPaid == true` (och utcheckning är genomförd).
@@ -68,6 +68,7 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 ## Övriga applikations- och UI-regler
 
 ### Applikationsflöde
+
 - [ ] **[Service]** Tillfälliga reservationer under pågående bokningsflöde hålls i minnet och sparas inte i databasen förrän bokningen slutförs.
 
 ### Input-validering (UI)
