@@ -17,8 +17,8 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ### `Room`
 
-- [ ] **[Domain]** `RoomNr` får inte vara tom (`!string.IsNullOrWhiteSpace(RoomNr)`).
-- [ ] **[Domain]** `ActiveFrom` är alltid satt (`DateOnly`); `ActiveTo` är valfritt (`DateOnly?`, där `null` betyder öppet tillsvidare).
+- [x ] **[Domain]** `RoomNr` får inte vara tom (`!string.IsNullOrWhiteSpace(RoomNr)`).
+- [x ] **[Domain]** `ActiveFrom` måste vara ett giltigt datum (`ActiveFrom != default`); `ActiveTo` är valfritt (`DateOnly?`, där `null` betyder öppet tillsvidare).
 - [ ] **[Domain]** Om `ActiveTo` har värde måste `ActiveTo >= ActiveFrom`.
 - [ ] **[Domain]** Rummet är bokningsbart för en period `[fromDate, toDate]` endast om:
   ```csharp

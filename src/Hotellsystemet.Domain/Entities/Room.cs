@@ -6,9 +6,17 @@ public class Room(int roomTypeId, string roomNr, DateOnly activeFrom, DateOnly? 
   public int RoomTypeId { get; } = roomTypeId;
   public string RoomNr { get; } = ValidateRoomNr(roomNr, nameof(roomNr));
 
-  public DateOnly ActiveFrom { get; } = activeFrom;
+  public DateOnly ActiveFrom { get; } = ValidateActiveFrom(activeFrom, nameof(activeFrom));
 
   public DateOnly? ActiveTo { get; private set; } = activeTo;
+
+  private static DateOnly ValidateActiveFrom(DateOnly activeFrom, string paramName)
+  {
+    if (activeFrom == default)
+      throw new ArgumentException("Cannot be set to default", paramName);
+
+    return activeFrom;
+  }
 
   private static string ValidateRoomNr(string roomNr, string paramName)
   {

@@ -8,6 +8,20 @@ public class RoomTest
   private const string ValidRoomNr = "101";
   private readonly DateOnly ValidActiveFrom = new(2026, 3, 3);
 
+  //`ActiveFrom` måste vara ett giltigt datum
+  [Fact]
+  public void Constructor_ShouldThrow_When_ActiveFrom_Is_Default()
+  {
+    //Arrange
+    DateOnly invalidDate = default;
+
+    //Act & Assert
+    ArgumentException ex = Assert.Throws<ArgumentException>(() =>
+      new Room(roomTypeId: ValidRoomTypeId, roomNr: ValidRoomNr, activeFrom: invalidDate)
+    );
+    Assert.Equal("activeFrom", ex.ParamName);
+  }
+
   //`RoomNr` får inte vara tom (`!string.IsNullOrWhiteSpace(RoomNr)
   [Theory]
   [InlineData("")]
