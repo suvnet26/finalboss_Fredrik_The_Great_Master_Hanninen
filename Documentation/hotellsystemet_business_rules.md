@@ -19,8 +19,8 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 - [x ] **[Domain]** `RoomNr` får inte vara tom (`!string.IsNullOrWhiteSpace(RoomNr)`).
 - [x ] **[Domain]** `ActiveFrom` måste vara ett giltigt datum (`ActiveFrom != default`); `ActiveTo` är valfritt (`DateOnly?`, där `null` betyder öppet tillsvidare).
-- [ ] **[Domain]** Om `ActiveTo` har värde måste `ActiveTo >= ActiveFrom`.
-- [ ] **[Domain]** Rummet är bokningsbart för en period `[fromDate, toDate]` endast om:
+- [x ] **[Domain]** Om `ActiveTo` har värde måste `ActiveTo >= ActiveFrom`.
+- [x ] **[Domain]** Rummet är bokningsbart för en period `[fromDate, toDate]` endast om:
   ```csharp
   fromDate >= ActiveFrom
     && (!ActiveTo.HasValue || toDate <= ActiveTo.Value)
@@ -33,7 +33,7 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ### `RoomToBooking`
 
-- [ ] **[Domain]** Minst en natt: `ToDate > FromDate`.
+- [x ] **[Domain]** Minst en natt: `ToDate > FromDate`.
 - [ ] **[Domain]** Vistelsetider: incheckning från `FromDate` kl. **15:00**, utcheckning senast `ToDate` kl. **12:00**.
 - [ ] **[Domain]** **Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen) och `CheckInDate` får inte vara innan `FromDate` (`DateOnly.FromDateTime(checkInDate) >= FromDate`). Sätts till `DateTime.Now`.
 - [ ] **[Domain]** **Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null && CheckoutDate == null` (måste ha en aktiv incheckning först) och `CheckoutDate >= CheckInDate`. Sätts till `DateTime.Now`.

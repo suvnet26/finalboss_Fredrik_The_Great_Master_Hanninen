@@ -8,7 +8,31 @@ public class Room(int roomTypeId, string roomNr, DateOnly activeFrom, DateOnly? 
 
   public DateOnly ActiveFrom { get; } = ValidateActiveFrom(activeFrom, nameof(activeFrom));
 
-  public DateOnly? ActiveTo { get; private set; } = activeTo;
+  public DateOnly? ActiveTo { get; private set; } =
+    ValidateActiveTo(activeTo, activeFrom, nameof(activeTo));
+
+  public bool IsActiveForPeriod(DateOnly fromDate, DateOnly toDate)
+  {
+    if (fromDate < ActiveFrom || toDate > ActiveTo)
+    {
+      return false;
+    }
+    return true;
+  }
+
+  private static DateOnly? ValidateActiveTo(
+    DateOnly? activeTo,
+    DateOnly activeFrom,
+    string paramName
+  )
+  {
+    if (activeTo != null && activeTo < activeFrom)
+    {
+      throw new ArgumentException("Cannot be set before ActiveFrom", paramName);
+    }
+
+    return activeTo;
+  }
 
   private static DateOnly ValidateActiveFrom(DateOnly activeFrom, string paramName)
   {
