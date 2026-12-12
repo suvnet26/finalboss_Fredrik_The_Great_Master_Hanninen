@@ -34,8 +34,8 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 ### `RoomToBooking`
 
 - [x ] **[Domain]** Minst en natt: `ToDate > FromDate`.
-- [ ] **[Domain]** Vistelsetider: incheckning från `FromDate` kl. **15:00**, utcheckning senast `ToDate` kl. **12:00**.
-- [ ] **[Domain]** **Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen) och `CheckInDate` får inte vara innan `FromDate` (`DateOnly.FromDateTime(checkInDate) >= FromDate`). Sätts till `DateTime.Now`.
+- [x ] **[Domain]** Vistelsetider: incheckning från `FromDate` kl. **15:00**, utcheckning senast `ToDate` kl. **12:00**.
+- [ x] **[Domain]** **Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen). Sätts till `DateTime.Now`.
 - [ ] **[Domain]** **Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null && CheckoutDate == null` (måste ha en aktiv incheckning först) och `CheckoutDate >= CheckInDate`. Sätts till `DateTime.Now`.
 - [ ] **[Service / SQL]** **Ingen dubbelbokning:** Två aktiva `RoomToBooking` för samma `RoomId` får inte överlappa:
   ```csharp

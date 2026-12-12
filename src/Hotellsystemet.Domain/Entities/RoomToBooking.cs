@@ -15,14 +15,57 @@ public class RoomToBooking(
   public DateOnly ToDate { get; } = toDate;
   public DateTime? CheckInDate { get; private set; } =
     ValidateCheckInDate(checkInDate, fromDate, nameof(checkInDate));
-  public DateTime? CheckOutDate { get; private set; } = checkOutDate;
+  public DateTime? CheckOutDate { get; private set; } =
+    ValidateCheckOutDate(checkOutDate, toDate, nameof(checkOutDate));
+
+  public bool TryCheckOut(DateTime checkOutDate)
+  {
+    if (CheckInDate == null)
+    {
+      return false;
+    }
+
+    ValidateCheckOutDate(checkOutDate, ToDate, nameof(checkOutDate));
+    CheckOutDate = checkOutDate;
+    return true;
+  }
+
+  public bool TryCheckIn(DateTime checkInDate)
+  {
+    if (CheckInDate != null)
+    {
+      return false;
+    }
+
+    ValidateCheckInDate(checkInDate, FromDate, nameof(checkInDate));
+    CheckInDate = checkInDate;
+    return true;
+  }
+
+  private static DateTime? ValidateCheckOutDate(
+    DateTime? checkOutDate,
+    DateOnly toDate,
+    string paramName
+  )
+  {
+    (int year, int month, int day) = toDate;
+    if (
+      checkOutDate != null
+      && checkOutDate > new DateTime(year, month, day, 12, 00, 00, DateTimeKind.Local)
+    )
+    {
+      throw new ArgumentException("Cannot check out after 12 booked date", paramName);
+    }
+
+    return checkOutDate;
+  }
 
   private static DateTime? ValidateCheckInDate(
     DateTime? checkInDate,
     DateOnly fromDate,
     string paramName
   )
-  { //checkindate >=1
+  {
     (int year, int month, int day) = fromDate;
     if (
       checkInDate != null

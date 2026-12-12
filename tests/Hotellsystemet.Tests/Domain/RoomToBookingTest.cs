@@ -8,10 +8,73 @@ public class RoomToBookingTest
   private const int ValidRoomId = 1;
   private readonly DateOnly ValidFromDate = new(2026, 3, 3);
   private readonly DateOnly ValidToDate = new(2027, 12, 12);
-  private readonly DateTime CheckInDate = new(2026, 3, 3, 15, 00, 00, DateTimeKind.Local);
-  private readonly DateTime CheckOutDate = new(2027, 12, 12, 12, 00, 00, DateTimeKind.Local);
+  private readonly DateTime ValidCheckInDate = new(2026, 3, 3, 15, 00, 00, DateTimeKind.Local);
+  private readonly DateTime ValidCheckOutDate = new(2027, 12, 12, 12, 00, 00, DateTimeKind.Local);
 
-  // Vistelsetider: incheckning från `FromDate` kl. **15:00**, utcheckning senast `ToDate` kl. **12:00**.
+  //Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null && CheckoutDate == null` (måste ha en aktiv incheckning först) och `CheckoutDate >= CheckInDate`. Sätts till `DateTime.Now`.
+  [Fact]
+  public void TryCheckOut_ShouldReturn_False_When_CheckInDate_Is_Null()
+  {
+    //Arrange
+    RoomToBooking roomToBooking = new(
+      bookingId: ValidBookingId,
+      roomId: ValidRoomId,
+      fromDate: ValidFromDate,
+      toDate: ValidToDate,
+      checkInDate: null,
+      checkOutDate: null
+    );
+
+    //Act
+    bool actual = roomToBooking.TryCheckOut(ValidCheckOutDate);
+
+    //Assert
+    Assert.False(actual);
+  }
+
+  // Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen)
+  [Fact]
+  public void TryCheckIn_ShouldReturn_False_When_CheckInDate_Is_Not_Null()
+  {
+    //Arrange
+    RoomToBooking roomToBooking = new(
+      bookingId: ValidBookingId,
+      roomId: ValidRoomId,
+      fromDate: ValidFromDate,
+      toDate: ValidToDate,
+      checkInDate: ValidCheckInDate,
+      checkOutDate: ValidCheckOutDate
+    );
+
+    //Act
+    bool actual = roomToBooking.TryCheckIn(ValidCheckInDate);
+
+    //Assert
+    Assert.False(actual);
+  }
+
+  //Vistelsetider utcheckning senast `ToDate` kl. **12:00**.
+  [Fact]
+  public void Constructor_ShouldThrow_Check_Out_Is_Late()
+  {
+    //Arrange
+    DateTime invalidCheckOutDate = new(2027, 12, 12, 12, 00, 01, DateTimeKind.Local);
+
+    //Act & Assert
+    ArgumentException ex = Assert.Throws<ArgumentException>(() =>
+      new RoomToBooking(
+        bookingId: ValidBookingId,
+        roomId: ValidRoomId,
+        fromDate: ValidFromDate,
+        toDate: ValidToDate,
+        checkInDate: ValidCheckInDate,
+        checkOutDate: invalidCheckOutDate
+      )
+    );
+    Assert.Equal("checkOutDate", ex.ParamName);
+  }
+
+  // Vistelsetider: incheckning från `FromDate` kl. **15:00**
   [Fact]
   public void Constructor_ShouldThrow_When_CheckIn_Is_Early()
   {
@@ -26,7 +89,7 @@ public class RoomToBookingTest
         fromDate: ValidFromDate,
         toDate: ValidToDate,
         checkInDate: invalidCheckInDate,
-        checkOutDate: CheckOutDate
+        checkOutDate: ValidCheckOutDate
       )
     );
     Assert.Equal("checkInDate", ex.ParamName);
@@ -46,8 +109,8 @@ public class RoomToBookingTest
         roomId: ValidRoomId,
         fromDate: ValidFromDate,
         toDate: InvalidToDate,
-        checkInDate: CheckInDate,
-        checkOutDate: CheckOutDate
+        checkInDate: ValidCheckInDate,
+        checkOutDate: ValidCheckOutDate
       )
     );
     Assert.Equal("fromDate", ex.ParamName);
