@@ -1,6 +1,6 @@
 ﻿using Hotellsystemet.Application.Services;
 using Hotellsystemet.Domain.Entities;
-using Hotellsystemet.Tests.Infrastructure;
+using Hotellsystemet.Tests.InfrastructureTestDoubles;
 
 namespace Hotellsystemet.Tests.Application;
 
@@ -9,17 +9,10 @@ public class RoomServiceTest
   // Sätta `ActiveTo` (stänga rum):** Endast tillåtet om det inte finns någon aktiv `RoomToBooking` för detta `RoomId` med `ToDate > newActiveTo` (dvs. ingen bokning som pågår efter kl. 12:00 det datumet och framåt).
   [Fact]
   public void Test1()
-  {
+  { //skapa stub för roomrepo och spara i en variabel
     //Arrange
-    var roomRepo = new StubRoomRepository(
-      room: new Room(
-        roomTypeId: 1,
-        roomNr: "101",
-        activeFrom: new DateOnly(2026, 3, 3),
-        activeTo: new DateOnly(2027, 12, 12)
-      )
-    );
 
+    //Skapa stubobjekt för roomtobooking
     var roomToBookingRepo = new StubRoomToBookingRepository(
       roomToBookings:
       [
@@ -32,10 +25,7 @@ public class RoomServiceTest
       ]
     );
 
-    var sut = new RoomToBookingService(
-      roomToBookingRepository: roomToBookingRepo,
-      roomRepository: roomRepo
-    );
+    var sut = new RoomService(roomToBookingRepository: roomToBookingRepo);
 
     //Act & Assert
     Assert.Throws<InvalidOperationException>(() =>

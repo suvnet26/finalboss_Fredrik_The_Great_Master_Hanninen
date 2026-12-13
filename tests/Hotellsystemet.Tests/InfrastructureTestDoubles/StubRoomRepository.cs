@@ -1,7 +1,7 @@
 using Hotellsystemet.Application.Interfaces;
 using Hotellsystemet.Domain.Entities;
 
-namespace Hotellsystemet.Tests.Infrastructure;
+namespace Hotellsystemet.Tests.InfrastructureTestDoubles;
 
 public class StubRoomRepository(Room room) : IRoomRepository
 {

@@ -1,3 +1,4 @@
+using Hotellsystemet.Application.Interfaces;
 using Hotellsystemet.Application.Services;
 using Hotellsystemet.Domain.Entities;
 using Hotellsystemet.UI.interfaces;
@@ -5,14 +6,12 @@ using Hotellsystemet.UI.Utils;
 
 namespace Hotellsystemet.UI;
 
-public class RoomManagementMenu : IMenuOption
+public class RoomManagementMenu(RoomService roomService) : IMenuOption
 {
   public string Title { get; } = "Rumshantering";
 
   private readonly RoomTypeService _roomTypeService = new();
-
-  private readonly RoomService _roomService = new();
-
+  private readonly RoomService _roomService = roomService;
   private readonly BookingService _bookingService = new();
 
   public void Run()
