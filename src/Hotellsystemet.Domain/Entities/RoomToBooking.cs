@@ -20,7 +20,7 @@ public class RoomToBooking(
 
   public bool TryCheckOut(DateTime checkOutDate)
   {
-    if (CheckInDate == null)
+    if (CheckInDate == null || CheckOutDate != null || CheckInDate >= checkOutDate)
     {
       return false;
     }

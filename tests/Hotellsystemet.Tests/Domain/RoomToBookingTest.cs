@@ -11,7 +11,51 @@ public class RoomToBookingTest
   private readonly DateTime ValidCheckInDate = new(2026, 3, 3, 15, 00, 00, DateTimeKind.Local);
   private readonly DateTime ValidCheckOutDate = new(2027, 12, 12, 12, 00, 00, DateTimeKind.Local);
 
-  //Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null && CheckoutDate == null` (måste ha en aktiv incheckning först) och `CheckoutDate >= CheckInDate`. Sätts till `DateTime.Now`.
+  //Utcheckning Kan bara sättas om  `CheckoutDate > CheckInDate`. Sätts till `DateTime.Now`.
+  [Fact]
+  public void TryCheckOut_ShouldReturn_False_When_CheckInDate_Is_Greater_Than_CheckOutDate()
+  {
+    //Arrange
+    DateTime invalidCheckOutDate = new(2026, 3, 3, 15, 00, 00, DateTimeKind.Local);
+
+    RoomToBooking roomToBooking = new(
+      bookingId: ValidBookingId,
+      roomId: ValidRoomId,
+      fromDate: ValidFromDate,
+      toDate: ValidToDate,
+      checkInDate: ValidCheckInDate,
+      checkOutDate: null
+    );
+
+    //Act
+    bool actual = roomToBooking.TryCheckOut(invalidCheckOutDate);
+
+    //Assert
+    Assert.False(actual);
+  }
+
+  //Utcheckning Kan bara sättas om CheckoutDate == null`
+  [Fact]
+  public void TryCheckOut_ShouldReturn_False_When_CheckOutDate_Is_Not_Null()
+  {
+    //Arrange
+    RoomToBooking roomToBooking = new(
+      bookingId: ValidBookingId,
+      roomId: ValidRoomId,
+      fromDate: ValidFromDate,
+      toDate: ValidToDate,
+      checkInDate: ValidCheckInDate,
+      checkOutDate: ValidCheckOutDate
+    );
+
+    //Act
+    bool actual = roomToBooking.TryCheckOut(ValidCheckOutDate);
+
+    //Assert
+    Assert.False(actual);
+  }
+
+  //Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null (måste ha en aktiv incheckning först)
   [Fact]
   public void TryCheckOut_ShouldReturn_False_When_CheckInDate_Is_Null()
   {
