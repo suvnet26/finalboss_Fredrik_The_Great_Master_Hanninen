@@ -3,9 +3,13 @@ using Hotellsystemet.Domain.Entities;
 
 namespace Hotellsystemet.Application.Services;
 
-public class RoomService(IRoomToBookingRepository roomToBookingRepository)
+public class RoomService(
+  IRoomToBookingRepository roomToBookingRepository,
+  IRoomRepository roomRepository
+)
 {
   private readonly IRoomToBookingRepository _roomToBookingRepository = roomToBookingRepository;
+  private readonly IRoomRepository _roomRepository = roomRepository;
 
   public bool DeactivateRoom(int roomId, DateOnly newActiveTo)
   { //roomToBooking toDate>newActiveTpo
@@ -17,8 +21,9 @@ public class RoomService(IRoomToBookingRepository roomToBookingRepository)
         throw new InvalidOperationException("Cannot deactivate a room which has future bookings");
       }
     }
+    //sätt ny activto på room med id
 
-    return true;
+    return _roomRepository.DeactivateRoom(roomId, newActiveTo);
   }
 
   public List<Room> FetchAvailableRooms(DateOnly fromDate, DateOnly toDate, int roomTypeId)

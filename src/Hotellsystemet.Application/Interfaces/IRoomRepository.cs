@@ -4,5 +4,5 @@ namespace Hotellsystemet.Application.Interfaces;
 
 public interface IRoomRepository
 {
-  public Room? GetById(int id);
+  public bool DeactivateRoom(int roomId, DateOnly newActiveTo);
 }

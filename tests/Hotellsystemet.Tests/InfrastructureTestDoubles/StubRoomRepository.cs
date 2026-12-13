@@ -7,8 +7,8 @@ public class StubRoomRepository(Room room) : IRoomRepository
 {
   private readonly Room _room = room;
 
-  public Room? GetById(int id)
+  public bool DeactivateRoom(int roomId, DateOnly newActiveTo)
   {
-    return _room;
+    return true;
   }
 }
