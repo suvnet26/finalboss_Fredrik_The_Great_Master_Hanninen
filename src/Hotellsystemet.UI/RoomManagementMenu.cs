@@ -68,15 +68,23 @@ public class RoomManagementMenu : IMenuOption
     //rummet hålls direkt och kan inte bokas av någon annan
 
     //kunduppgifter
+
     string firstName = ConsoleInputReader.ReadNonEmptyText("Skriv in förnamn: ");
     string lastName = ConsoleInputReader.ReadNonEmptyText("Skriv in efternamn: ");
     string phoneNumber = ConsoleInputReader.ReadNonEmptyText("Skriv in telefonnummer: ");
     string email = ConsoleInputReader.ReadNonEmptyText("Skriv in email:");
 
-    Booking booking = new(firstName, lastName, phoneNumber, email, 0m, false);
+    try
+    {
+      Booking booking = new(firstName, lastName, phoneNumber, email, 0m, false);
 
-    //spara bokning
-    _bookingService.CreateBooking(booking);
+      //spara bokning
+      _bookingService.CreateBooking(booking);
+    }
+    catch (Exception ex)
+    {
+      Console.WriteLine($"Fel: {ex.Message}");
+    }
 
     ConsoleInputReader.WaitForAnyKey();
   }

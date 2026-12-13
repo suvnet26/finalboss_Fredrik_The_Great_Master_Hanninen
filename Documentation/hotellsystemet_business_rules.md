@@ -5,22 +5,22 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ---
 
-## Domänregler
+## Domain Invariants (Domänregler)
 
 ### `RoomType`
 
-- [ ] **[Domain]** `Name` får inte vara tom (`!string.IsNullOrWhiteSpace(Name)`).
-- [ ] **[Domain]** `Price` måste vara större än 0 (`Price > 0`).
+- [x ] **[Domain]** `Name` får inte vara tom (`!string.IsNullOrWhiteSpace(Name)`).
+- [ x ] **[Domain]** `Price` måste vara större än 0 (`Price > 0`).
 - [ ] **[Domain]** `Capacity` måste vara minst 1 (`Capacity >= 1`).
 
 ---
 
 ### `Room`
 
-- [ ] **[Domain]** `RoomNr` får inte vara tom (`!string.IsNullOrWhiteSpace(RoomNr)`).
-- [ ] **[Domain]** `ActiveFrom` är alltid satt (`DateOnly`); `ActiveTo` är valfritt (`DateOnly?`, där `null` betyder öppet tillsvidare).
-- [ ] **[Domain]** Om `ActiveTo` har värde måste `ActiveTo >= ActiveFrom`.
-- [ ] **[Domain]** Rummet är bokningsbart för en period `[fromDate, toDate]` endast om:
+- [x ] **[Domain]** `RoomNr` får inte vara tom (`!string.IsNullOrWhiteSpace(RoomNr)`).
+- [x ] **[Domain]** `ActiveFrom` måste vara ett giltigt datum (`ActiveFrom != default`); `ActiveTo` är valfritt (`DateOnly?`, där `null` betyder öppet tillsvidare).
+- [x ] **[Domain]** Om `ActiveTo` har värde måste `ActiveTo >= ActiveFrom`.
+- [x ] **[Domain]** Rummet är bokningsbart för en period `[fromDate, toDate]` endast om:
   ```csharp
   fromDate >= ActiveFrom
     && (!ActiveTo.HasValue || toDate <= ActiveTo.Value)
@@ -33,10 +33,10 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ### `RoomToBooking`
 
-- [ ] **[Domain]** Minst en natt: `ToDate > FromDate`.
-- [ ] **[Domain]** Vistelsetider: incheckning från `FromDate` kl. **15:00**, utcheckning senast `ToDate` kl. **12:00**.
-- [ ] **[Domain]** **Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen) och `CheckInDate` får inte vara innan `FromDate` (`DateOnly.FromDateTime(checkInDate) >= FromDate`). Sätts till `DateTime.Now`.
-- [ ] **[Domain]** **Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null && CheckoutDate == null` (måste ha en aktiv incheckning först) och `CheckoutDate >= CheckInDate`. Sätts till `DateTime.Now`.
+- [x ] **[Domain]** Minst en natt: `ToDate > FromDate`.
+- [x ] **[Domain]** Vistelsetider: incheckning från `FromDate` kl. **15:00**, utcheckning senast `ToDate` kl. **12:00**.
+- [ x] **[Domain]** **Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen). Sätts till `DateTime.Now`.
+- [x] **[Domain]** **Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null && CheckoutDate == null` (måste ha en aktiv incheckning först) och `CheckoutDate > CheckInDate`. Sätts till `DateTime.Now`.
 - [ ] **[Service / SQL]** **Ingen dubbelbokning:** Två aktiva `RoomToBooking` för samma `RoomId` får inte överlappa:
   ```csharp
   // Krock (otillåtet):
@@ -48,12 +48,11 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ### `Booking`
 
-- [ ] **[Domain]** `Email` får inte vara tom och måste ha giltigt e-postformat.
-- [ ] **[Domain]** `TotalPrice` måste vara `>= 0` och sparas som ögonblicksbild vid bokningstillfället (så framtida prisändringar på `RoomType` inte påverkar befintliga bokningar).
+- [x ] **[Domain]** `Email` får inte vara tom och måste ha giltigt e-postformat.
+- [ x] **[Domain]** `TotalPrice` måste vara `>= 0` och sparas som ögonblicksbild vid bokningstillfället (så framtida prisändringar på `RoomType` inte påverkar befintliga bokningar).
 - [ ] **[Domain]** En bokning måste innehålla minst en kopplad `RoomToBooking`.
 - [ ] **[Domain]** `Status` har värdena `Confirmed`, `Completed` eller `Cancelled` (börjar som `Confirmed`).
 - [ ] **[Domain]** `IsPaid` stödjer förskottsbetalning; betalning valideras vid utcheckning och `Status` kan endast sättas till `Completed` när `IsPaid == true` (och utcheckning är genomförd).
-- [ ] **[Service]** Tillfälliga reservationer under pågående bokningsflöde hålls i minnet och sparas inte i databasen förrän bokningen slutförs.
 
 ---
 
@@ -66,9 +65,13 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ---
 
-## UI-regler
+## Övriga applikations- och UI-regler
 
-### Input-validering
+### Applikationsflöde
+
+- [ ] **[Service]** Tillfälliga reservationer under pågående bokningsflöde hålls i minnet och sparas inte i databasen förrän bokningen slutförs.
+
+### Input-validering (UI)
 
 - [ ] **[UI]** `ReadIntRange(int min, int max)` måste alltid returnera en giltig `int` inom intervallet `min <= value && value <= max`. Om användaren skriver något som inte är ett heltal (eller ligger utanför intervallet) ska ett tydligt felmeddelande visas och användaren får försöka igen.
 - [ ] **[UI]** `ReadDate(string prompt)` måste alltid returnera en giltig `DateOnly` i exakt format `yyyy-MM-dd` (`CultureInfo.InvariantCulture`, `DateTimeStyles.None`). Om användaren skriver ett ogiltigt datum eller fel format ska ett tydligt felmeddelande visas och användaren får försöka igen.

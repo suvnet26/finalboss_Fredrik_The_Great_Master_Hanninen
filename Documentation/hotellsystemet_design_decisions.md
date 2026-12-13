@@ -25,4 +25,4 @@
 
 - **Dokumentation och struktur:** AI har främst använts som skriv- och struktureringsstöd för dokumentation — t.ex. genom att ge explicita instruktioner som _"lägg in designbeslut om avgränsningar för validering..."_, _"lägg in designbeslut för..."_ eller _"lägg in affärsregel i dokumentation för..."_. Alla beslut, regler och allt innehåll är helt och hållet mina egna, inte förslag genererade av AI.
 - **Designmönster och kodstil:** Arkitektur, designmönster och kodstil bygger till största del på egna anteckningar från lektionerna samt kodexempel från SUVNET och SUVNET Klassrum.
-- **Felsökning:** I vissa fall har AI använts som bollplank för att snabbare hitta syntaxfel och kompilatorfel när jag kört fast.
+- **Felsökning och regex:** I vissa fall har AI använts som bollplank för att snabbare hitta syntaxfel och kompilatorfel när jag kört fast, samt för att generera regexar (t.ex. för e-postvalidering).
