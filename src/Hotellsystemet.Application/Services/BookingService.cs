@@ -14,7 +14,7 @@ public class BookingService(
   private readonly IBookingRepository _bookingRepository = bookingRepository;
   private readonly IRoomToBookingRepository _roomToBookingRepository = roomToBookingRepository;
 
-  public string CreateBooking(CreateBookingRequest request)
+  public (string, bool) CreateBooking(CreateBookingRequest request)
   {
     //systemet hämtar möjliga kandidater
     //lediga rum med roomTypeId för fromDate till ToDate
@@ -54,6 +54,6 @@ public class BookingService(
       );
 
     _bookingRepository.CreateBooking(availableRooms[0]);
-    return $"Bokning tillhörande kund {request.FirstName} {request.LastName} har sparats";
+    return ($"Bokning tillhörande kund {request.FirstName} {request.LastName} har sparats", true);
   }
 }

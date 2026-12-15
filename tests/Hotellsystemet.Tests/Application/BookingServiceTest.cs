@@ -7,49 +7,78 @@ namespace Hotellsystemet.Tests.Application;
 
 public class BookingServiceTest
 {
+  StubBookingRepository _bookingRepository = new([
+    new Booking(
+      firstName: "John",
+      lastName: "Doe",
+      phoneNumber: "0301232332",
+      email: "johnDoe@example.com",
+      totalPrice: 1200m,
+      isPaid: false,
+      status: Status.Confirmed
+    )
+    {
+      Id = 1,
+    },
+  ]);
+
+  StubRoomRepository _roomRepository = new([
+    new Room(roomTypeId: 1, roomNr: "101", activeFrom: new DateOnly(2026, 3, 3), activeTo: null)
+    {
+      Id = 1,
+    },
+  ]);
+
+  StubRoomToBookingRepository _roomToBookingRepository = new([
+    new RoomToBooking(
+      roomId: 1,
+      bookingId: 1,
+      fromDate: new DateOnly(2026, 3, 3),
+      toDate: new DateOnly(2026, 3, 4)
+    )
+    {
+      Id = 1,
+    },
+  ]);
+
+  //Happy flow
+  [Fact]
+  public void Test1()
+  {
+    //Arrange
+    var sut = new BookingService(
+      roomRepository: _roomRepository,
+      bookingRepository: _bookingRepository,
+      roomToBookingRepository: _roomToBookingRepository
+    );
+
+    CreateBookingRequest request = new(
+      FirstName: "Jane",
+      LastName: "Doe",
+      PhoneNumber: "0301232332",
+      Email: "janeDoe@example.com",
+      RoomTypeId: 1,
+      FromDate: new DateOnly(2026, 3, 4),
+      ToDate: new DateOnly(2026, 3, 5)
+    );
+
+    //Act
+    var actual = sut.CreateBooking(request);
+    (string _, bool result) = actual;
+
+    //Assert
+    Assert.True(result);
+  }
+
   // Ingen dubbelbokning:** Två aktiva `RoomToBooking` för samma `RoomId` får inte överlappa
   [Fact]
   public void CreateBooking_ShouldThrow_When_Room_Is_Already_Booked()
-  { //Arrange
-    var bookingRepository = new StubBookingRepository([
-      new Booking(
-        firstName: "John",
-        lastName: "Doe",
-        phoneNumber: "0301232332",
-        email: "johnDoe@example.com",
-        totalPrice: 1200m,
-        isPaid: false,
-        status: Status.Confirmed
-      )
-      {
-        Id = 1,
-      },
-    ]);
-
-    //Skapa rumrepository för att kunna jämföra rumsId
-    var roomRepository = new StubRoomRepository([
-      new Room(roomTypeId: 1, roomNr: "101", activeFrom: new DateOnly(2026, 3, 3), activeTo: null)
-      {
-        Id = 1,
-      },
-    ]);
-
-    var roomToBookingRepository = new StubRoomToBookingRepository([
-      new RoomToBooking(
-        roomId: 1,
-        bookingId: 1,
-        fromDate: new DateOnly(2026, 3, 3),
-        toDate: new DateOnly(2026, 3, 4)
-      )
-      {
-        Id = 1,
-      },
-    ]);
-
+  {
+    //Arrange
     var sut = new BookingService(
-      bookingRepository: bookingRepository,
-      roomRepository: roomRepository,
-      roomToBookingRepository: roomToBookingRepository
+      bookingRepository: _bookingRepository,
+      roomRepository: _roomRepository,
+      roomToBookingRepository: _roomToBookingRepository
     );
 
     var request = new CreateBookingRequest(
@@ -62,9 +91,6 @@ public class BookingServiceTest
       ToDate: new DateOnly(2026, 3, 4)
     );
 
-    // i roomtobooking skapas en koppling mellan ett rum och en bokning.
-    //Skapa en bokning med rumsId 1 för datum 3
-    //Skapa en bokning med rumsId 1 för datum 3
     //Act & Assert
     Assert.Throws<InvalidOperationException>(() => sut.CreateBooking(request));
   }
