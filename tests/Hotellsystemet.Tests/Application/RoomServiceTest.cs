@@ -18,14 +18,14 @@ public class RoomServiceTest
     ]
   );
 
-  private readonly StubRoomRepository _roomRepository = new(
+  private readonly StubRoomRepository _roomRepository = new([
     new Room(
       roomTypeId: 1,
       roomNr: "101",
       activeFrom: new DateOnly(2026, 3, 3),
       activeTo: new DateOnly(2026, 3, 4)
-    )
-  );
+    ),
+  ]);
 
   private readonly string _roomNr = "101";
   private readonly int _newRoomTypeId = 2;
@@ -83,9 +83,9 @@ public class RoomServiceTest
   [Fact]
   public void UpdateRoom_ShouldThrow_When_Old_Version_ActiveTo_Is_Null()
   { //Arrange
-    var roomRepository = new StubRoomRepository(
-      new Room(roomTypeId: 1, roomNr: "101", activeFrom: new DateOnly(2026, 3, 3), activeTo: null)
-    );
+    var roomRepository = new StubRoomRepository([
+      new Room(roomTypeId: 1, roomNr: "101", activeFrom: new DateOnly(2026, 3, 3), activeTo: null),
+    ]);
 
     var sut = new RoomService(
       roomRepository: roomRepository,

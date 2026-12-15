@@ -1,3 +1,8 @@
+using Hotellsystemet.Domain.Entities;
+
 namespace Hotellsystemet.Application.Interfaces;
 
-public interface IBookingRepository { }
+public interface IBookingRepository
+{
+  public string CreateBooking(Room room);
+}

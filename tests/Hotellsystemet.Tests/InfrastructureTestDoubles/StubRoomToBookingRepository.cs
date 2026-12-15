@@ -8,6 +8,15 @@ public class StubRoomToBookingRepository(List<RoomToBooking> roomToBookings)
 {
   private readonly List<RoomToBooking> _roomToBookings = roomToBookings;
 
+  public List<RoomToBooking> GetActiveBookingsByRoomsForSpecifikDate(
+    List<Room> rooms,
+    DateOnly fromDate,
+    DateOnly toDate
+  )
+  {
+    return _roomToBookings;
+  }
+
   public List<RoomToBooking> GetActiveBookingsByRoomId(int roomId)
   {
     return _roomToBookings;

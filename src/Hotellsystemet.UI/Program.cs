@@ -11,12 +11,19 @@ internal static class Program
     DatabaseSeeder.Seed();
     IRoomToBookingRepository roomToBookingRepository = new RoomToBookingRepository();
     IRoomRepository roomRepository = new RoomRepository();
+    IBookingRepository bookingRepository = new BookingRepository();
+    BookingService bookingService = new(
+      roomRepository: roomRepository,
+      bookingRepository: bookingRepository,
+      roomToBookingRepository: roomToBookingRepository
+    );
     RoomService roomService = new(
       roomToBookingRepository: roomToBookingRepository,
       roomRepository: roomRepository
     );
 
-    MainMenu mainMenu = new([new RoomManagementMenu(roomService)]);
+    MainMenu mainMenu = new([new RoomManagementMenu(roomService, bookingService)]);
+
     mainMenu.Run();
   }
 }

@@ -3,9 +3,18 @@ using Hotellsystemet.Domain.Entities;
 
 namespace Hotellsystemet.Tests.InfrastructureTestDoubles;
 
-public class StubRoomRepository(Room room) : IRoomRepository
+public class StubRoomRepository(List<Room> rooms) : IRoomRepository
 {
-  private readonly Room _room = room;
+  private readonly List<Room> _rooms = rooms;
+
+  public List<Room> GetRoomByRoomTypeIdForSpecifikDate(
+    int roomTypeId,
+    DateOnly fromDate,
+    DateOnly toDate
+  )
+  {
+    return _rooms;
+  }
 
   public bool DeactivateRoom(int roomId, DateOnly newActiveTo)
   {
@@ -14,7 +23,7 @@ public class StubRoomRepository(Room room) : IRoomRepository
 
   public Room? GetRoomByRoomNumber(string roomNr)
   {
-    return _room;
+    return _rooms.Find((room) => room.RoomNr == roomNr);
   }
 
   public bool UpdateRoom(string roomNr, int newRoomTypeId, DateOnly newActiveFrom)

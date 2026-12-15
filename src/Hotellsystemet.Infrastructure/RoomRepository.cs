@@ -5,6 +5,15 @@ namespace Hotellsystemet.Infrastructure;
 
 public class RoomRepository : IRoomRepository
 {
+  public List<Room> GetRoomByRoomTypeIdForSpecifikDate(
+    int roomTypeId,
+    DateOnly fromDate,
+    DateOnly toDate
+  )
+  {
+    return [];
+  }
+
   public bool DeactivateRoom(int roomId, DateOnly newActiveTo)
   {
     return true;

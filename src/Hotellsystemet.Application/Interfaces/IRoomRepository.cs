@@ -4,6 +4,11 @@ namespace Hotellsystemet.Application.Interfaces;
 
 public interface IRoomRepository
 {
+  public List<Room> GetRoomByRoomTypeIdForSpecifikDate(
+    int roomTypeId,
+    DateOnly fromDate,
+    DateOnly toDate
+  );
   public bool DeactivateRoom(int roomId, DateOnly newActiveTo);
   public Room? GetRoomByRoomNumber(string roomNr);
 
