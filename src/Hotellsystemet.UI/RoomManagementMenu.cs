@@ -63,6 +63,8 @@ public class RoomManagementMenu(RoomService roomService) : IMenuOption
       Console.WriteLine($"{rooms[i].RoomNr}");
     }
 
+    //Användaren väljer ett rum från listan
+
     //rummet hålls direkt och kan inte bokas av någon annan
 
     //kunduppgifter
