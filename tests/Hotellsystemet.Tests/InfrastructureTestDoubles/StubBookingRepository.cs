@@ -9,6 +9,6 @@ public class StubBookingRepository(List<Booking> bookings) : IBookingRepository
 
   public (string, bool) CreateBooking(Room room)
   {
-    return ("", false);
+    return ("", true);
   }
 }
