@@ -5,7 +5,7 @@ namespace Hotellsystemet.Infrastructure;
 
 public class RoomToBookingRepository : IRoomToBookingRepository
 {
-  public List<RoomToBooking> GetActiveBookingsByRoomsForSpecifikDate(
+  public List<RoomToBooking> GetExistingBookingsByRoomsForSpecifikPeriod(
     List<Room> rooms,
     DateOnly fromDate,
     DateOnly toDate
@@ -14,7 +14,7 @@ public class RoomToBookingRepository : IRoomToBookingRepository
     return [];
   }
 
-  public List<RoomToBooking> GetActiveBookingsByRoomId(int roomId)
+  public List<RoomToBooking> GetExistingBookingsByRoomId(int roomId)
   {
     return [];
   }

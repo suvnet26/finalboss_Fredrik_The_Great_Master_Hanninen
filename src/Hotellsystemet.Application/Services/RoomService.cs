@@ -25,7 +25,7 @@ public class RoomService(
 
   public bool DeactivateRoom(int roomId, DateOnly newActiveTo)
   { //roomToBooking toDate>newActiveTpo
-    List<RoomToBooking> roomToBookings = _roomToBookingRepository.GetActiveBookingsByRoomId(roomId);
+    List<RoomToBooking> roomToBookings = _roomToBookingRepository.GetExistingBookingsByRoomId(roomId);
     for (int i = 0; i < roomToBookings.Count; i++)
     {
       if (roomToBookings[i].ToDate > newActiveTo)

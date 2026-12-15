@@ -9,7 +9,7 @@ public class BookingServiceTest
 {
   // Ingen dubbelbokning:** Två aktiva `RoomToBooking` för samma `RoomId` får inte överlappa
   [Fact]
-  public void Test1()
+  public void CreateBooking_ShouldThrow_When_Room_Is_Already_Booked()
   { //Arrange
     var bookingRepository = new StubBookingRepository([
       new Booking(

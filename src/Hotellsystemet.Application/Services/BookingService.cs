@@ -15,44 +15,45 @@ public class BookingService(
   private readonly IRoomToBookingRepository _roomToBookingRepository = roomToBookingRepository;
 
   public string CreateBooking(CreateBookingRequest request)
-  { //systemet hämtar möjliga kandidater
+  {
+    //systemet hämtar möjliga kandidater
     //lediga rum med roomTypeId för fromDate till ToDate
-    List<Room> rooms = _roomRepository.GetRoomByRoomTypeIdForSpecifikDate(
+    List<Room> candidateRooms = _roomRepository.GetRoomByRoomTypeIdForSpecifikPeriod(
       request.RoomTypeId,
       request.FromDate,
       request.ToDate
     );
 
-    //systemet hämtar bokningar för rooms under visst datum
-    List<RoomToBooking> roomToBookings =
-      _roomToBookingRepository.GetActiveBookingsByRoomsForSpecifikDate(
-        rooms,
+    //systemet hämtar bokningar för hämtade rum under viss period
+    List<RoomToBooking> existingBookings =
+      _roomToBookingRepository.GetExistingBookingsByRoomsForSpecifikPeriod(
+        candidateRooms,
         request.FromDate,
         request.ToDate
       );
 
-    List<Room> computedRooms = [];
+    List<Room> availableRooms = [];
 
-    foreach (Room room in rooms)
+    foreach (Room room in candidateRooms)
     {
-      bool isBooked = roomToBookings.Any(roomToBooking =>
-        roomToBooking.RoomId == room.Id
-        && roomToBooking.FromDate < request.ToDate
-        && roomToBooking.ToDate > request.FromDate
+      bool isBooked = existingBookings.Any(existingBooking =>
+        existingBooking.RoomId == room.Id
+        && existingBooking.FromDate < request.ToDate
+        && existingBooking.ToDate > request.FromDate
       );
 
       if (isBooked)
         continue;
 
-      computedRooms.Add(room);
+      availableRooms.Add(room);
     }
 
-    if (computedRooms.Count == 0)
+    if (availableRooms.Count == 0)
       throw new InvalidOperationException(
         "Cannot reserve room. Room is already reserved for this period"
       );
 
-    _bookingRepository.CreateBooking(computedRooms[0]);
+    _bookingRepository.CreateBooking(availableRooms[0]);
     return $"Bokning tillhörande kund {request.FirstName} {request.LastName} har sparats";
   }
 }

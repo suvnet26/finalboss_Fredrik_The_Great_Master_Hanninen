@@ -5,7 +5,7 @@ namespace Hotellsystemet.Infrastructure;
 
 public class RoomRepository : IRoomRepository
 {
-  public List<Room> GetRoomByRoomTypeIdForSpecifikDate(
+  public List<Room> GetRoomByRoomTypeIdForSpecifikPeriod(
     int roomTypeId,
     DateOnly fromDate,
     DateOnly toDate

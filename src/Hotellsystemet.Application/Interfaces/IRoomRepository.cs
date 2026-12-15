@@ -4,7 +4,7 @@ namespace Hotellsystemet.Application.Interfaces;
 
 public interface IRoomRepository
 {
-  public List<Room> GetRoomByRoomTypeIdForSpecifikDate(
+  public List<Room> GetRoomByRoomTypeIdForSpecifikPeriod(
     int roomTypeId,
     DateOnly fromDate,
     DateOnly toDate

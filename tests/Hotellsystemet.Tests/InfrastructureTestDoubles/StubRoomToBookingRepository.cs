@@ -8,7 +8,7 @@ public class StubRoomToBookingRepository(List<RoomToBooking> roomToBookings)
 {
   private readonly List<RoomToBooking> _roomToBookings = roomToBookings;
 
-  public List<RoomToBooking> GetActiveBookingsByRoomsForSpecifikDate(
+  public List<RoomToBooking> GetExistingBookingsByRoomsForSpecifikPeriod(
     List<Room> rooms,
     DateOnly fromDate,
     DateOnly toDate
@@ -17,7 +17,7 @@ public class StubRoomToBookingRepository(List<RoomToBooking> roomToBookings)
     return _roomToBookings;
   }
 
-  public List<RoomToBooking> GetActiveBookingsByRoomId(int roomId)
+  public List<RoomToBooking> GetExistingBookingsByRoomId(int roomId)
   {
     return _roomToBookings;
   }
