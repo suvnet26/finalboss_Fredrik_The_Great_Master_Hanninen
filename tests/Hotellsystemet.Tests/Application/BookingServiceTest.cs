@@ -43,7 +43,7 @@ public class BookingServiceTest
 
   //Happy flow
   [Fact]
-  public void Test1()
+  public void CreateBooking_ReturnsTrue_When_Room_Is_Available()
   {
     //Arrange
     var sut = new BookingService(
