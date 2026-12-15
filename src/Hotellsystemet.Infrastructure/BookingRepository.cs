@@ -5,8 +5,8 @@ namespace Hotellsystemet.Infrastructure;
 
 public class BookingRepository : IBookingRepository
 {
-  public string CreateBooking(Room room)
+  public (string, bool) CreateBooking(Room room)
   {
-    return "";
+    return ("", false);
   }
 }

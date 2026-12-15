@@ -4,5 +4,5 @@ namespace Hotellsystemet.Application.Interfaces;
 
 public interface IBookingRepository
 {
-  public string CreateBooking(Room room);
+  public (string, bool) CreateBooking(Room room);
 }

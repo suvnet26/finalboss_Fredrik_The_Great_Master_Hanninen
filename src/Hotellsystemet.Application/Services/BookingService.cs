@@ -50,10 +50,15 @@ public class BookingService(
 
     if (availableRooms.Count == 0)
       throw new InvalidOperationException(
-        "Cannot reserve room. Room is already reserved for this period"
+        $"Cannot reserve room. There is no available rooms of roomTypeId: {request.RoomTypeId}"
       );
 
-    _bookingRepository.CreateBooking(availableRooms[0]);
-    return ($"Bokning tillhörande kund {request.FirstName} {request.LastName} har sparats", true);
+    var result = _bookingRepository.CreateBooking(availableRooms[0]);
+    (string _, bool isCreated) = result;
+
+    return (
+      $"Bokning tillhörande kund {request.FirstName} {request.LastName} har sparats",
+      isCreated
+    );
   }
 }
