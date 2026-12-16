@@ -12,11 +12,13 @@ internal static class Program
     IRoomToBookingRepository roomToBookingRepository = new RoomToBookingRepository();
     IRoomRepository roomRepository = new RoomRepository();
     IBookingRepository bookingRepository = new BookingRepository();
+
     BookingService bookingService = new(
       roomRepository: roomRepository,
       bookingRepository: bookingRepository,
       roomToBookingRepository: roomToBookingRepository
     );
+
     RoomService roomService = new(
       roomToBookingRepository: roomToBookingRepository,
       roomRepository: roomRepository

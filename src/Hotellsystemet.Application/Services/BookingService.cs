@@ -24,6 +24,11 @@ public class BookingService(
       request.ToDate
     );
 
+    for (int i = 0; i < candidateRooms.Count; i++)
+    {
+      Console.WriteLine($"RoomNr: {candidateRooms[i].RoomNr}\nId: {candidateRooms[i].Id}");
+    }
+
     //systemet hämtar bokningar för hämtade rum under viss period
     List<RoomToBooking> existingBookings =
       _roomToBookingRepository.GetExistingBookingsByRoomsForSpecifikPeriod(

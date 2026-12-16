@@ -1,9 +1,11 @@
+using System.Data;
+using Dapper;
 using Hotellsystemet.Application.Interfaces;
 using Hotellsystemet.Domain.Entities;
 
 namespace Hotellsystemet.Infrastructure;
 
-public class RoomRepository : IRoomRepository
+public class RoomRepository : BaseRepository, IRoomRepository
 {
   public List<Room> GetRoomByRoomTypeIdForSpecifikPeriod(
     int roomTypeId,
@@ -11,7 +13,45 @@ public class RoomRepository : IRoomRepository
     DateOnly toDate
   )
   {
-    return [];
+    using IDbConnection connection = CreateConnection();
+
+    IEnumerable<RoomRow> rows = connection.Query<RoomRow>(
+      """
+      SELECT r.Id, r.RoomTypeId, r.RoomNr, r.ActiveFrom, r.ActiveTo
+      FROM Room r
+       WHERE r.RoomTypeId=@roomTypeId
+       AND r.ActiveFrom<=@fromDate
+       AND (r.ActiveTo IS NULL OR r.ActiveTo>=@toDate)
+       AND NOT EXISTS (
+        SELECT 1
+        FROM RoomToBooking rtb
+        JOIN Booking b ON b.Id=rtb.BookingId
+        WHERE rtb.RoomId=r.Id
+        AND b.Status!= 'Cancelled'
+        AND rtb.FromDate< @toDate
+        AND rtb.ToDate>@fromDate
+      );
+      """,
+      new
+      {
+        roomTypeId,
+        fromDate,
+        toDate,
+      }
+    );
+
+    return
+    [
+      .. rows.Select(row => new Room(
+        roomTypeId: row.RoomTypeId,
+        roomNr: row.RoomNr,
+        activeFrom: DateOnly.FromDateTime(row.ActiveFrom),
+        activeTo: row.ActiveTo.HasValue ? DateOnly.FromDateTime(row.ActiveTo.Value) : null
+      )
+      {
+        Id = row.Id,
+      }),
+    ];
   }
 
   public bool DeactivateRoom(int roomId, DateOnly newActiveTo)
@@ -28,4 +68,12 @@ public class RoomRepository : IRoomRepository
   {
     return true;
   }
+
+  private sealed record RoomRow(
+    int Id,
+    int RoomTypeId,
+    string RoomNr,
+    DateTime ActiveFrom,
+    DateTime? ActiveTo
+  );
 }
