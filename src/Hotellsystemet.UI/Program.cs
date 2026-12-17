@@ -1,4 +1,6 @@
-﻿using Hotellsystemet.Infrastructure;
+﻿using Hotellsystemet.Application.Interfaces;
+using Hotellsystemet.Application.Services;
+using Hotellsystemet.Infrastructure;
 
 namespace Hotellsystemet.UI;
 
@@ -7,7 +9,23 @@ internal static class Program
   internal static void Main()
   {
     DatabaseSeeder.Seed();
-    MainMenu mainMenu = new();
+    IRoomToBookingRepository roomToBookingRepository = new RoomToBookingRepository();
+    IRoomRepository roomRepository = new RoomRepository();
+    IBookingRepository bookingRepository = new BookingRepository();
+
+    BookingService bookingService = new(
+      roomRepository: roomRepository,
+      bookingRepository: bookingRepository,
+      roomToBookingRepository: roomToBookingRepository
+    );
+
+    RoomService roomService = new(
+      roomToBookingRepository: roomToBookingRepository,
+      roomRepository: roomRepository
+    );
+
+    MainMenu mainMenu = new([new RoomManagementMenu(roomService, bookingService)]);
+
     mainMenu.Run();
   }
 }

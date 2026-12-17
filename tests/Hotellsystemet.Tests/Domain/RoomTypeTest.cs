@@ -38,7 +38,7 @@ public class RoomTypeTest
     //Act & Assert
     Assert.Throws<ArgumentException>(() =>
       new RoomType(
-        name: invalidName,
+        name: invalidName!,
         description: ValidDescription,
         price: ValidPrice,
         capacity: ValidCapacity

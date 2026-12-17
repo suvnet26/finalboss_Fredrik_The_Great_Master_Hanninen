@@ -3,10 +3,10 @@ using Hotellsystemet.UI.Utils;
 
 namespace Hotellsystemet.UI;
 
-public class MainMenu : IMenuOption
+public class MainMenu(List<IMenuOption> subMenus) : IMenuOption
 {
   public string Title { get; } = "MENU";
-  private readonly List<IMenuOption> _subMenus = [new RoomManagementMenu()];
+  private readonly List<IMenuOption> _subMenus = subMenus;
 
   public void Run()
   {

@@ -17,6 +17,6 @@ public class RoomType(string name, string description, decimal price, int capaci
 
   public void UpdatePrice(decimal newPrice)
   {
-    Price = newPrice;
+    Price = ValidatePrice(newPrice, nameof(newPrice));
   }
 }

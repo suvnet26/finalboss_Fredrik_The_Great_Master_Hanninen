@@ -25,8 +25,8 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
   fromDate >= ActiveFrom
     && (!ActiveTo.HasValue || toDate <= ActiveTo.Value)
   ```
-- [ ] **[Service / SQL]** **Sätta `ActiveTo` (stänga rum):** Endast tillåtet om det inte finns någon aktiv `RoomToBooking` för detta `RoomId` med `ToDate > newActiveTo` (dvs. ingen bokning som pågår efter kl. 12:00 det datumet och framåt).
-- [ ] **[Service / SQL]** **Ändra rum (t.ex. byta `RoomTypeId`):** Befintlig `Room`-post ändras inte direkt. Den nuvarande versionen måste först ha ett `ActiveTo`, och en ny `Room`-post skapas med nytt `Id` och samma `RoomNr` så att historik, gamla priser och rumstyp bevaras.
+- [ x] **[Service / SQL]** **Sätta `ActiveTo` (stänga rum):** Endast tillåtet om det inte finns någon aktiv `RoomToBooking` för detta `RoomId` med `ToDate > newActiveTo` (dvs. ingen bokning som pågår efter kl. 12:00 det datumet och framåt).
+- [x ] **[Service / SQL]** **Ändra rum (t.ex. byta `RoomTypeId`):** Befintlig `Room`-post ändras inte direkt. Den nuvarande versionen måste först ha ett `ActiveTo`, och en ny `Room`-post skapas med nytt `Id` och samma `RoomNr` så att historik, gamla priser och rumstyp bevaras.
 - [ ] **[Service / SQL]** **Inga överlappande rumsnummer:** Två `Room`-poster med samma `RoomNr` får aldrig ha överlappande `[ActiveFrom, ActiveTo]`-perioder (hotellet får aldrig sälja två olika rum med samma `RoomNr` samtidigt).
 
 ---
@@ -37,7 +37,7 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 - [x ] **[Domain]** Vistelsetider: incheckning från `FromDate` kl. **15:00**, utcheckning senast `ToDate` kl. **12:00**.
 - [ x] **[Domain]** **Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen). Sätts till `DateTime.Now`.
 - [x] **[Domain]** **Utcheckning (`CheckoutDate`):** Kan bara sättas om `CheckInDate != null && CheckoutDate == null` (måste ha en aktiv incheckning först) och `CheckoutDate > CheckInDate`. Sätts till `DateTime.Now`.
-- [ ] **[Service / SQL]** **Ingen dubbelbokning:** Två aktiva `RoomToBooking` för samma `RoomId` får inte överlappa:
+- [ x] **[Service / SQL]** **Ingen dubbelbokning:** Två aktiva `RoomToBooking` för samma `RoomId` får inte överlappa:
   ```csharp
   // Krock (otillåtet):
   existing.FromDate < newToDate && existing.ToDate > newFromDate

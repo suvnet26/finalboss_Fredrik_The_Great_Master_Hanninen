@@ -14,9 +14,9 @@ internal static class ConsoleInputReader
 
   public static string ReadNonEmptyText(string prompt)
   {
-    string userInput = ReadLine(prompt);
     while (true)
     {
+      string userInput = ReadLine(prompt);
       if (userInput != "")
       {
         return userInput;
@@ -43,20 +43,19 @@ internal static class ConsoleInputReader
   {
     while (true)
     {
-      // string userInput = ReadLine($"{prompt} (yyyy-MM-dd)");
-      // if (
-      //   DateOnly.TryParseExact(
-      //     userInput,
-      //     "yyyy-MM-dd",
-      //     CultureInfo.InvariantCulture,
-      //     DateTimeStyles.None,
-      //     out DateOnly date
-      //   )
-      // )
-      // {
-      //   return date;
-      // }
-      return new DateOnly(2026, 2, 2);
+      string userInput = ReadLine($"{prompt} (yyyy-MM-dd)");
+      if (
+        DateOnly.TryParseExact(
+          userInput,
+          "yyyy-MM-dd",
+          CultureInfo.InvariantCulture,
+          DateTimeStyles.None,
+          out DateOnly date
+        )
+      )
+      {
+        return date;
+      }
     }
   }
 
