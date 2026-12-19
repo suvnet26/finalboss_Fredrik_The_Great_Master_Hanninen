@@ -27,6 +27,7 @@ public partial class Booking(
   public decimal TotalPrice { get; } = ValidateTotalPrice(totalPrice, nameof(totalPrice));
   public bool IsPaid { get; } = isPaid;
   public Status Status { get; } = status;
+  public DateTime? CreatedAt { get; init; }
 
   private static decimal ValidateTotalPrice(decimal totalPrice, string paramName)
   {

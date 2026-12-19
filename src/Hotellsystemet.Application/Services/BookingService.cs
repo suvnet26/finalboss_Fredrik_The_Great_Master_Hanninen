@@ -24,11 +24,6 @@ public class BookingService(
       request.ToDate
     );
 
-    for (int i = 0; i < candidateRooms.Count; i++)
-    {
-      Console.WriteLine($"RoomNr: {candidateRooms[i].RoomNr}\nId: {candidateRooms[i].Id}");
-    }
-
     //systemet hämtar bokningar för hämtade rum under viss period
     List<RoomToBooking> existingBookings =
       _roomToBookingRepository.GetExistingBookingsByRoomsForSpecifikPeriod(
@@ -58,12 +53,27 @@ public class BookingService(
         $"Cannot reserve room. There is no available rooms of roomTypeId: {request.RoomTypeId}"
       );
 
-    var result = _bookingRepository.CreateBooking(availableRooms[0]);
-    (string _, bool isCreated) = result;
-
-    return (
-      $"Bokning tillhörande kund {request.FirstName} {request.LastName} har sparats",
-      isCreated
+    Booking booking = new(
+      request.FirstName,
+      request.LastName,
+      request.PhoneNumber,
+      request.Email,
+      totalPrice: 0m,
+      isPaid: false,
+      status: Status.Confirmed
     );
+
+    RoomToBooking roomToBooking = new(
+      bookingId: booking.Id,
+      roomId: availableRooms[0].Id,
+      fromDate: request.FromDate,
+      toDate: request.ToDate,
+      checkInDate: null,
+      checkOutDate: null
+    );
+
+    (string message, bool isCreated) = _bookingRepository.CreateBooking(booking, roomToBooking);
+
+    return (message, isCreated);
   }
 }
