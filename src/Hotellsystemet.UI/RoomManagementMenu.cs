@@ -91,7 +91,12 @@ public class RoomManagementMenu(RoomService roomService, BookingService bookingS
       );
 
       //spara bokning
-      _bookingService.CreateBooking(request);
+      (string message, bool isCreated) = _bookingService.CreateBooking(request);
+
+      if (isCreated)
+      {
+        Console.WriteLine(message);
+      }
     }
     catch (Exception ex)
     {
