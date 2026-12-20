@@ -7,7 +7,7 @@ namespace Hotellsystemet.Infrastructure;
 
 public static class DatabaseSeeder
 {
-  public static void Seed()
+  public static void ResetAndSeed()
   {
     Env.TraversePath().Load();
 

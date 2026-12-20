@@ -7,7 +7,7 @@ public abstract class BaseRepository
 {
   protected static MySqlConnection CreateConnection()
   {
-    Env.TraversePath();
+    Env.TraversePath().Load();
 
     string connectionString =
       Environment.GetEnvironmentVariable("CONNECTION_STRING")

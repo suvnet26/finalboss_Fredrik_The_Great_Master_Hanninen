@@ -7,8 +7,8 @@ public class StubBookingRepository(List<Booking> bookings) : IBookingRepository
 {
   private readonly List<Booking> _bookings = bookings;
 
-  public (string, bool) CreateBooking(Booking booking, RoomToBooking roomToBooking)
+  public (int, bool) CreateBooking(Booking booking, RoomToBooking roomToBooking)
   {
-    return ("", true);
+    return (0, true);
   }
 }

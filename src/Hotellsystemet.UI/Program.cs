@@ -6,9 +6,13 @@ namespace Hotellsystemet.UI;
 
 internal static class Program
 {
-  internal static void Main()
+  internal static void Main(string[] args)
   {
-    DatabaseSeeder.Seed();
+    if (args.Contains("--reset-db"))
+    {
+      DatabaseSeeder.ResetAndSeed();
+    }
+
     IRoomToBookingRepository roomToBookingRepository = new RoomToBookingRepository();
     IRoomRepository roomRepository = new RoomRepository();
     IBookingRepository bookingRepository = new BookingRepository();
