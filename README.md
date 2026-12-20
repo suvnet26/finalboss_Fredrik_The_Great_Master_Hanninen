@@ -26,8 +26,8 @@ Hotellsystemet/
 
 - **`RoomType`:** Namn får inte vara tomt; `Price > 0`.
 - **`Room`:** `RoomNr` får inte vara tomt; giltigt `ActiveFrom`; `ActiveTo >= ActiveFrom`; endast bokningsbart inom sin aktiva period; `ActiveTo` får bara sättas utan bokningar efter kl. 12:00 det datumet; ändring av rum kräver `ActiveTo` på nuvarande version så historik bevaras.
-- **`RoomToBooking`:** Minst 1 natt (`ToDate > FromDate`); incheckning från kl. 15:00 och utcheckning senast kl. 12:00; incheckning kräver `CheckInDate == null`; utcheckning kräver aktiv incheckning och `CheckoutDate > CheckInDate`; ingen dubbelbokning (byte samma dag tillåts).
-- **`Booking`:** Giltigt e-postformat; `TotalPrice >= 0` och sparas som ögonblicksbild så framtida prisändringar på `RoomType` inte påverkar befintliga bokningar.
+- **`RoomToBooking`:** Minst 1 natt (`ToDate > FromDate`); `PriceAtBooking >= 0` sparas som ögonblicksbild per natt så framtida prisändringar på `RoomType` inte påverkar befintliga bokningar; incheckning från kl. 15:00 och utcheckning senast kl. 12:00; incheckning kräver `CheckInDate == null`; utcheckning kräver aktiv incheckning och `CheckoutDate > CheckInDate`; ingen dubbelbokning (byte samma dag tillåts).
+- **`Booking`:** Giltigt e-postformat; `TotalPrice` är härlett och räknas ut från bokningens `RoomToBooking`-rader.
 
 ## Kom igång
 

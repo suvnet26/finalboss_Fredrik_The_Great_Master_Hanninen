@@ -8,51 +8,37 @@ public class BookingTest
   private const string ValidLastName = "Johansson";
   private const string ValidPhoneNumber = "0706625555";
   private const string ValidEmail = "example@example.se";
-  private const decimal ValidTotalPrice = 2500m;
   private const bool ValidIsPaid = false;
   private const Status ValidStatus = Status.Confirmed;
 
-  //framtida prisändringar på `RoomType` inte påverkar befintliga bokningar
+  // TotalPrice härleds från ingående RoomToBooking-rader
   [Fact]
-  public void Future_Price_Changes_On_RoomType_Shall_Not_Change_Already_Made_Bookings()
+  public void CalculateTotalPrice_ShouldSum_StayTotal_For_All_Stays()
   {
     //Arrange
-    RoomType roomType = new("Single", "Enkelrum", 1200m, 1);
-    Booking booking = new(
-      firstName: ValidFirstName,
-      lastName: ValidLastName,
-      phoneNumber: ValidPhoneNumber,
-      email: ValidEmail,
-      totalPrice: roomType.Price,
-      isPaid: ValidIsPaid,
-      status: ValidStatus
-    );
+    List<RoomToBooking> stays =
+    [
+      new RoomToBooking(
+        bookingId: 1,
+        roomId: 1,
+        fromDate: new DateOnly(2026, 3, 1),
+        toDate: new DateOnly(2026, 3, 3),
+        priceAtBooking: 1200m
+      ),
+      new RoomToBooking(
+        bookingId: 1,
+        roomId: 2,
+        fromDate: new DateOnly(2026, 3, 1),
+        toDate: new DateOnly(2026, 3, 2),
+        priceAtBooking: 1800m
+      ),
+    ];
 
     //Act
-    roomType.UpdatePrice(1800m);
-    //Assert
-    Assert.Equal(1200m, booking.TotalPrice);
-  }
+    decimal actual = Booking.CalculateTotalPrice(stays);
 
-  //TotalPrice` måste vara `>= 0
-  [Fact]
-  public void Constructor_ShouldThrow_When_TotalPrice_Is_Negative()
-  {
-    //Arrange
-    decimal invalidTotalPrice = -0.9m;
-    //Act & Assert
-    ArgumentException ex = Assert.Throws<ArgumentException>(() =>
-      new Booking(
-        firstName: ValidFirstName,
-        lastName: ValidLastName,
-        phoneNumber: ValidPhoneNumber,
-        email: ValidEmail,
-        totalPrice: invalidTotalPrice,
-        isPaid: ValidIsPaid,
-        status: ValidStatus
-      )
-    );
-    Assert.Equal("totalPrice", ex.ParamName);
+    //Assert
+    Assert.Equal(4200m, actual);
   }
 
   //Email måste ha rätt format
@@ -75,7 +61,6 @@ public class BookingTest
         lastName: ValidLastName,
         phoneNumber: ValidPhoneNumber,
         email: invalidEmail,
-        totalPrice: ValidTotalPrice,
         isPaid: ValidIsPaid,
         status: ValidStatus
       )
@@ -97,7 +82,6 @@ public class BookingTest
         lastName: ValidLastName,
         phoneNumber: ValidPhoneNumber,
         email: invalidEmail!,
-        totalPrice: ValidTotalPrice,
         isPaid: ValidIsPaid,
         status: ValidStatus
       )
@@ -119,7 +103,6 @@ public class BookingTest
         lastName: ValidLastName,
         phoneNumber: ValidPhoneNumber,
         email: ValidEmail,
-        totalPrice: ValidTotalPrice,
         isPaid: ValidIsPaid,
         status: ValidStatus
       )
@@ -127,7 +110,7 @@ public class BookingTest
     Assert.Equal("firstName", ex.ParamName);
   }
 
-  //FirstName får inte vara tom
+  //LastName får inte vara tom
   [Theory]
   [InlineData("")]
   [InlineData(" ")]
@@ -141,7 +124,6 @@ public class BookingTest
         lastName: invalidName!,
         phoneNumber: ValidPhoneNumber,
         email: ValidEmail,
-        totalPrice: ValidTotalPrice,
         isPaid: ValidIsPaid,
         status: ValidStatus
       )
@@ -162,7 +144,6 @@ public class BookingTest
         lastName: ValidLastName,
         phoneNumber: ValidPhoneNumber,
         email: ValidEmail,
-        totalPrice: ValidTotalPrice,
         isPaid: ValidIsPaid,
         status: ValidStatus
       )
@@ -183,7 +164,6 @@ public class BookingTest
         lastName: invalidName,
         phoneNumber: ValidPhoneNumber,
         email: ValidEmail,
-        totalPrice: ValidTotalPrice,
         isPaid: ValidIsPaid,
         status: ValidStatus
       )

@@ -13,7 +13,8 @@ public class RoomServiceTest
         roomId: 1,
         bookingId: 1,
         fromDate: new DateOnly(2026, 3, 3),
-        toDate: new DateOnly(2026, 3, 4)
+        toDate: new DateOnly(2026, 3, 4),
+        priceAtBooking: 1200m
       ),
     ]
   );

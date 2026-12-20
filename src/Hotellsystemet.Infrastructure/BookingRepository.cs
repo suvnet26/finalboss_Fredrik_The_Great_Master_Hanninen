@@ -16,10 +16,12 @@ public class BookingRepository : BaseRepository, IBookingRepository
 
     try
     {
+      DateTime createdAt = DateTime.Now;
+
       int bookingId = connection.QuerySingle<int>(
         """
-        INSERT INTO Booking(FirstName, LastName, PhoneNumber, Email, TotalPrice, IsPaid, Status, CreatedAt)
-        VALUES (@FirstName, @LastName, @PhoneNumber, @Email, @TotalPrice, @IsPaid, @Status, @CreatedAt);
+        INSERT INTO Booking(FirstName, LastName, PhoneNumber, Email, IsPaid, Status, CreatedAt)
+        VALUES (@FirstName, @LastName, @PhoneNumber, @Email, @IsPaid, @Status, @CreatedAt);
         SELECT LAST_INSERT_ID();
         """,
         new
@@ -28,18 +30,17 @@ public class BookingRepository : BaseRepository, IBookingRepository
           booking.LastName,
           booking.PhoneNumber,
           booking.Email,
-          TotalPrice = 0m,
-          IsPaid = false,
-          Status = Status.Confirmed.ToString(),
-          CreatedAt = DateTime.Now,
+          booking.IsPaid,
+          Status = booking.Status.ToString(),
+          CreatedAt = createdAt,
         },
         transaction: transaction
       );
 
       connection.Execute(
         """
-        INSERT INTO RoomToBooking(BookingId, RoomId, FromDate, ToDate)
-        VALUES(@bookingId, @roomId, @fromDate, @toDate)
+        INSERT INTO RoomToBooking(BookingId, RoomId, FromDate, ToDate, PriceAtBooking)
+        VALUES(@bookingId, @RoomId, @FromDate, @ToDate, @PriceAtBooking);
         """,
         new
         {
@@ -47,13 +48,14 @@ public class BookingRepository : BaseRepository, IBookingRepository
           roomToBooking.RoomId,
           FromDate = roomToBooking.FromDate.ToDateTime(TimeOnly.MinValue),
           ToDate = roomToBooking.ToDate.ToDateTime(TimeOnly.MinValue),
+          roomToBooking.PriceAtBooking,
         },
         transaction: transaction
       );
 
       transaction.Commit();
       return (
-        $"Bokning {bookingId}, skapad: {booking.CreatedAt}\n{booking.FirstName} {booking.LastName} med incheckningsdatum: {roomToBooking.FromDate} och utcheckningsdatum: {roomToBooking.ToDate} har sparats!",
+        $"Bokning {bookingId}, skapad: {createdAt}\n{booking.FirstName} {booking.LastName} med incheckningsdatum: {roomToBooking.FromDate} och utcheckningsdatum: {roomToBooking.ToDate} (totalt {roomToBooking.StayTotal:C}) har sparats!",
         true
       );
     }

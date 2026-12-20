@@ -6,10 +6,70 @@ public class RoomToBookingTest
 {
   private const int ValidBookingId = 1;
   private const int ValidRoomId = 1;
+  private const decimal ValidPriceAtBooking = 1200m;
   private readonly DateOnly ValidFromDate = new(2026, 3, 3);
   private readonly DateOnly ValidToDate = new(2027, 12, 12);
   private readonly DateTime ValidCheckInDate = new(2026, 3, 3, 15, 00, 00, DateTimeKind.Local);
   private readonly DateTime ValidCheckOutDate = new(2027, 12, 12, 12, 00, 00, DateTimeKind.Local);
+
+  // Framtida prisändringar på `RoomType` ska inte påverka befintliga bokningar
+  [Fact]
+  public void Future_Price_Changes_On_RoomType_Shall_Not_Change_Already_Made_Bookings()
+  {
+    //Arrange
+    RoomType roomType = new("Single", "Enkelrum", 1200m, 1);
+    RoomToBooking roomToBooking = new(
+      bookingId: ValidBookingId,
+      roomId: ValidRoomId,
+      fromDate: ValidFromDate,
+      toDate: ValidToDate,
+      priceAtBooking: roomType.Price
+    );
+
+    //Act
+    roomType.UpdatePrice(1800m);
+
+    //Assert
+    Assert.Equal(1200m, roomToBooking.PriceAtBooking);
+  }
+
+  // PriceAtBooking måste vara >= 0
+  [Fact]
+  public void Constructor_ShouldThrow_When_PriceAtBooking_Is_Negative()
+  {
+    //Arrange
+    decimal invalidPriceAtBooking = -0.9m;
+
+    //Act & Assert
+    ArgumentException ex = Assert.Throws<ArgumentException>(() =>
+      new RoomToBooking(
+        bookingId: ValidBookingId,
+        roomId: ValidRoomId,
+        fromDate: ValidFromDate,
+        toDate: ValidToDate,
+        priceAtBooking: invalidPriceAtBooking
+      )
+    );
+    Assert.Equal("priceAtBooking", ex.ParamName);
+  }
+
+  // StayTotal = antal nätter * PriceAtBooking
+  [Fact]
+  public void StayTotal_ShouldReturn_Nights_Multiplied_By_PriceAtBooking()
+  {
+    //Arrange
+    RoomToBooking roomToBooking = new(
+      bookingId: ValidBookingId,
+      roomId: ValidRoomId,
+      fromDate: new DateOnly(2026, 3, 1),
+      toDate: new DateOnly(2026, 3, 4),
+      priceAtBooking: 1200m
+    );
+
+    //Assert
+    Assert.Equal(3, roomToBooking.Nights);
+    Assert.Equal(3600m, roomToBooking.StayTotal);
+  }
 
   //Utcheckning Kan bara sättas om  `CheckoutDate > CheckInDate`. Sätts till `DateTime.Now`.
   [Fact]
@@ -23,6 +83,7 @@ public class RoomToBookingTest
       roomId: ValidRoomId,
       fromDate: ValidFromDate,
       toDate: ValidToDate,
+      priceAtBooking: ValidPriceAtBooking,
       checkInDate: ValidCheckInDate,
       checkOutDate: null
     );
@@ -44,6 +105,7 @@ public class RoomToBookingTest
       roomId: ValidRoomId,
       fromDate: ValidFromDate,
       toDate: ValidToDate,
+      priceAtBooking: ValidPriceAtBooking,
       checkInDate: ValidCheckInDate,
       checkOutDate: ValidCheckOutDate
     );
@@ -65,6 +127,7 @@ public class RoomToBookingTest
       roomId: ValidRoomId,
       fromDate: ValidFromDate,
       toDate: ValidToDate,
+      priceAtBooking: ValidPriceAtBooking,
       checkInDate: null,
       checkOutDate: null
     );
@@ -86,6 +149,7 @@ public class RoomToBookingTest
       roomId: ValidRoomId,
       fromDate: ValidFromDate,
       toDate: ValidToDate,
+      priceAtBooking: ValidPriceAtBooking,
       checkInDate: ValidCheckInDate,
       checkOutDate: ValidCheckOutDate
     );
@@ -111,6 +175,7 @@ public class RoomToBookingTest
         roomId: ValidRoomId,
         fromDate: ValidFromDate,
         toDate: ValidToDate,
+        priceAtBooking: ValidPriceAtBooking,
         checkInDate: ValidCheckInDate,
         checkOutDate: invalidCheckOutDate
       )
@@ -132,6 +197,7 @@ public class RoomToBookingTest
         roomId: ValidRoomId,
         fromDate: ValidFromDate,
         toDate: ValidToDate,
+        priceAtBooking: ValidPriceAtBooking,
         checkInDate: invalidCheckInDate,
         checkOutDate: ValidCheckOutDate
       )
@@ -153,6 +219,7 @@ public class RoomToBookingTest
         roomId: ValidRoomId,
         fromDate: ValidFromDate,
         toDate: InvalidToDate,
+        priceAtBooking: ValidPriceAtBooking,
         checkInDate: ValidCheckInDate,
         checkOutDate: ValidCheckOutDate
       )

@@ -23,7 +23,7 @@ public class RoomToBookingRepository : BaseRepository, IRoomToBookingRepository
     IEnumerable<RoomToBookingRow> rows = connection.Query<RoomToBookingRow>(
       """
       SELECT rtb.Id, rtb.BookingId, rtb.RoomId, rtb.FromDate, rtb.ToDate,
-      rtb.CheckInDate, rtb.CheckOutDate
+      rtb.PriceAtBooking, rtb.CheckInDate, rtb.CheckOutDate
       FROM RoomToBooking rtb
       JOIN Booking b ON b.Id=rtb.BookingId
       WHERE rtb.RoomId IN @roomIds
@@ -46,6 +46,7 @@ public class RoomToBookingRepository : BaseRepository, IRoomToBookingRepository
         roomId: row.RoomId,
         fromDate: DateOnly.FromDateTime(row.FromDate),
         toDate: DateOnly.FromDateTime(row.ToDate),
+        priceAtBooking: row.PriceAtBooking,
         checkInDate: row.CheckInDate,
         checkOutDate: row.CheckOutDate
       )
@@ -67,6 +68,7 @@ public class RoomToBookingRepository : BaseRepository, IRoomToBookingRepository
     int RoomId,
     DateTime FromDate,
     DateTime ToDate,
+    decimal PriceAtBooking,
     DateTime? CheckInDate,
     DateTime? CheckOutDate
   );

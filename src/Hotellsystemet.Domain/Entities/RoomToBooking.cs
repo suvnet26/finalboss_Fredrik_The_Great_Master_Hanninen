@@ -5,6 +5,7 @@ public class RoomToBooking(
   int roomId,
   DateOnly fromDate,
   DateOnly toDate,
+  decimal priceAtBooking,
   DateTime? checkInDate = null,
   DateTime? checkOutDate = null
 ) : Entity
@@ -13,10 +14,15 @@ public class RoomToBooking(
   public int RoomId { get; } = roomId;
   public DateOnly FromDate { get; } = ValidateFromDate(fromDate, toDate, nameof(fromDate));
   public DateOnly ToDate { get; } = toDate;
+  public decimal PriceAtBooking { get; } =
+    ValidatePriceAtBooking(priceAtBooking, nameof(priceAtBooking));
   public DateTime? CheckInDate { get; private set; } =
     ValidateCheckInDate(checkInDate, fromDate, nameof(checkInDate));
   public DateTime? CheckOutDate { get; private set; } =
     ValidateCheckOutDate(checkOutDate, toDate, nameof(checkOutDate));
+
+  public int Nights => ToDate.DayNumber - FromDate.DayNumber;
+  public decimal StayTotal => Nights * PriceAtBooking;
 
   public bool TryCheckOut(DateTime checkOutDate)
   {
@@ -75,6 +81,15 @@ public class RoomToBooking(
       throw new ArgumentException("Cannot check in before 15:00 booked date", paramName);
     }
     return checkInDate;
+  }
+
+  private static decimal ValidatePriceAtBooking(decimal priceAtBooking, string paramName)
+  {
+    if (priceAtBooking < 0)
+    {
+      throw new ArgumentException("Cannot be less than 0", paramName);
+    }
+    return priceAtBooking;
   }
 
   private static DateOnly ValidateFromDate(DateOnly fromDate, DateOnly toDate, string paramName)

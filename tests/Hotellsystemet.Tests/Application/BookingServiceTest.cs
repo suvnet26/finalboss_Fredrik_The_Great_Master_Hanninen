@@ -7,13 +7,12 @@ namespace Hotellsystemet.Tests.Application;
 
 public class BookingServiceTest
 {
-  StubBookingRepository _bookingRepository = new([
+  private readonly StubBookingRepository _bookingRepository = new([
     new Booking(
       firstName: "John",
       lastName: "Doe",
       phoneNumber: "0301232332",
       email: "johnDoe@example.com",
-      totalPrice: 1200m,
       isPaid: false,
       status: Status.Confirmed
     )
@@ -22,23 +21,28 @@ public class BookingServiceTest
     },
   ]);
 
-  StubRoomRepository _roomRepository = new([
+  private readonly StubRoomRepository _roomRepository = new([
     new Room(roomTypeId: 1, roomNr: "101", activeFrom: new DateOnly(2026, 3, 3), activeTo: null)
     {
       Id = 1,
     },
   ]);
 
-  StubRoomToBookingRepository _roomToBookingRepository = new([
+  private readonly StubRoomToBookingRepository _roomToBookingRepository = new([
     new RoomToBooking(
       roomId: 1,
       bookingId: 1,
       fromDate: new DateOnly(2026, 3, 3),
-      toDate: new DateOnly(2026, 3, 4)
+      toDate: new DateOnly(2026, 3, 4),
+      priceAtBooking: 1200m
     )
     {
       Id = 1,
     },
+  ]);
+
+  private readonly StubRoomTypeRepository _roomTypeRepository = new([
+    new RoomType(name: "Single", description: "Enkelrum", price: 1200m, capacity: 1) { Id = 1 },
   ]);
 
   //Happy flow
@@ -49,7 +53,8 @@ public class BookingServiceTest
     var sut = new BookingService(
       roomRepository: _roomRepository,
       bookingRepository: _bookingRepository,
-      roomToBookingRepository: _roomToBookingRepository
+      roomToBookingRepository: _roomToBookingRepository,
+      roomTypeRepository: _roomTypeRepository
     );
 
     CreateBookingRequest request = new(
@@ -78,7 +83,8 @@ public class BookingServiceTest
     var sut = new BookingService(
       bookingRepository: _bookingRepository,
       roomRepository: _roomRepository,
-      roomToBookingRepository: _roomToBookingRepository
+      roomToBookingRepository: _roomToBookingRepository,
+      roomTypeRepository: _roomTypeRepository
     );
 
     var request = new CreateBookingRequest(
@@ -93,5 +99,32 @@ public class BookingServiceTest
 
     //Act & Assert
     Assert.Throws<InvalidOperationException>(() => sut.CreateBooking(request));
+  }
+
+  [Fact]
+  public void CreateBooking_ShouldThrow_When_RoomType_Does_Not_Exist()
+  {
+    //Arrange
+    StubRoomTypeRepository emptyRoomTypeRepository = new([]);
+
+    var sut = new BookingService(
+      bookingRepository: _bookingRepository,
+      roomRepository: _roomRepository,
+      roomToBookingRepository: _roomToBookingRepository,
+      roomTypeRepository: emptyRoomTypeRepository
+    );
+
+    var request = new CreateBookingRequest(
+      FirstName: "Jane",
+      LastName: "Doe",
+      PhoneNumber: "0301232332",
+      Email: "janeDoe@example.com",
+      RoomTypeId: 1,
+      FromDate: new DateOnly(2026, 3, 4),
+      ToDate: new DateOnly(2026, 3, 5)
+    );
+
+    //Act & Assert
+    Assert.Throws<ArgumentException>(() => sut.CreateBooking(request));
   }
 }

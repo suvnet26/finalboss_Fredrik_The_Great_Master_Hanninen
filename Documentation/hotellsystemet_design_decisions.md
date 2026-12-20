@@ -16,6 +16,7 @@
 * Det får aldrig finnas två rum med samma `RoomNumber` vars aktiva perioder (`ActiveFrom`–`ActiveTo`) överlappar varandra (så hotellet inte säljer två olika rum 101 samtidigt).
 * `IsPaid` på `Booking` behålls för att stödja förskottsbetalning; vid utcheckning valideras att betalning är gjord innan bokningen kan slutföras.
 * `Booking.Status` har värdena `Confirmed`, `Completed` och `Cancelled` (in- och utcheckning spåras via `CheckInDate`/`CheckoutDate` på `RoomToBooking` för att undvika dubbellagring).
+* `TotalPrice` på `Booking` tas bort som lagrad kolumn och blir istället ett härlett attribut (3NF): priset per natt sparas som ögonblicksbild i `RoomToBooking.PriceAtBooking` (på samma sätt som `AddOnToRoomToBooking.PriceAtBooking`), vilket både förhindrar inkonsistent data och gör det möjligt att skriva ut specificerade kvitton per rum/tillägg.
 
 ## Avgränsningar
 
