@@ -8,7 +8,7 @@ namespace Hotellsystemet.Infrastructure;
 // TODO: Lägg in stored procedure
 public class BookingRepository : BaseRepository, IBookingRepository
 {
-  public (string, bool) CreateBooking(Booking booking, RoomToBooking roomToBooking)
+  public (int, bool) CreateBooking(Booking booking, RoomToBooking roomToBooking)
   {
     using IDbConnection connection = CreateConnection();
     connection.Open();
@@ -16,7 +16,7 @@ public class BookingRepository : BaseRepository, IBookingRepository
 
     try
     {
-      DateTime createdAt = DateTime.Now;
+      DateTime createdAt = booking.CreatedAt ?? DateTime.Now;
 
       int bookingId = connection.QuerySingle<int>(
         """
@@ -54,10 +54,8 @@ public class BookingRepository : BaseRepository, IBookingRepository
       );
 
       transaction.Commit();
-      return (
-        $"Bokning {bookingId}, skapad: {createdAt}\n{booking.FirstName} {booking.LastName} med incheckningsdatum: {roomToBooking.FromDate} och utcheckningsdatum: {roomToBooking.ToDate} (totalt {roomToBooking.StayTotal:C}) har sparats!",
-        true
-      );
+
+      return (bookingId, true);
     }
     catch
     {

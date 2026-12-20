@@ -55,6 +55,8 @@ public class BookingService(
         $"Cannot reserve room. There is no available rooms of roomTypeId: {request.RoomTypeId}"
       );
 
+    Room selectedRoom = availableRooms[0];
+
     RoomType roomType =
       _roomTypeRepository.GetById(request.RoomTypeId)
       ?? throw new ArgumentException($"RoomType with id {request.RoomTypeId} could not be found");
@@ -66,11 +68,14 @@ public class BookingService(
       request.Email,
       isPaid: false,
       status: Status.Confirmed
-    );
+    )
+    {
+      CreatedAt = DateTime.Now,
+    };
 
     RoomToBooking roomToBooking = new(
       bookingId: booking.Id,
-      roomId: availableRooms[0].Id,
+      roomId: selectedRoom.Id,
       fromDate: request.FromDate,
       toDate: request.ToDate,
       priceAtBooking: roomType.Price,
@@ -78,7 +83,10 @@ public class BookingService(
       checkOutDate: null
     );
 
-    (string message, bool isCreated) = _bookingRepository.CreateBooking(booking, roomToBooking);
+    (int bookingId, bool isCreated) = _bookingRepository.CreateBooking(booking, roomToBooking);
+
+    string message =
+      $"Bokning {bookingId}, rumsnummer: {selectedRoom.RoomNr} skapad: {booking.CreatedAt}\n{booking.FirstName} {booking.LastName} med incheckningsdatum: {roomToBooking.FromDate} och utcheckningsdatum: {roomToBooking.ToDate} (totalt {roomToBooking.StayTotal:N0} KR) har sparats!";
 
     return (message, isCreated);
   }
