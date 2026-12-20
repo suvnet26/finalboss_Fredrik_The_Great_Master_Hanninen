@@ -14,7 +14,6 @@ public partial class Booking(
   string lastName,
   string phoneNumber,
   string email,
-  decimal totalPrice,
   bool isPaid,
   Status status = Status.Confirmed
 ) : Entity
@@ -24,19 +23,12 @@ public partial class Booking(
   public string LastName { get; } = ValidateRequiredText(lastName, nameof(lastName));
   public string PhoneNumber { get; } = phoneNumber;
   public string Email { get; } = ValidateEmail(email, nameof(email));
-  public decimal TotalPrice { get; } = ValidateTotalPrice(totalPrice, nameof(totalPrice));
   public bool IsPaid { get; } = isPaid;
   public Status Status { get; } = status;
   public DateTime? CreatedAt { get; init; }
 
-  private static decimal ValidateTotalPrice(decimal totalPrice, string paramName)
-  {
-    if (totalPrice < 0)
-    {
-      throw new ArgumentException("Cannot be less than 0", paramName);
-    }
-    return totalPrice;
-  }
+  public static decimal CalculateTotalPrice(IEnumerable<RoomToBooking> stays) =>
+    stays.Sum(stay => stay.StayTotal);
 
   // Kräver formatet något@något.något (utan mellanslag eller extra @)
   [GeneratedRegex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$")]

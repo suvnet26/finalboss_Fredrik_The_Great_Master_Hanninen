@@ -33,6 +33,7 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 
 ### `RoomToBooking`
 
+- [x ] **[Domain]** `PriceAtBooking` måste vara `>= 0` och sparas som ögonblicksbild per natt vid bokningstillfället (så framtida prisändringar på `RoomType` inte påverkar befintliga bokningar).
 - [x ] **[Domain]** Minst en natt: `ToDate > FromDate`.
 - [x ] **[Domain]** Vistelsetider: incheckning från `FromDate` kl. **15:00**, utcheckning senast `ToDate` kl. **12:00**.
 - [ x] **[Domain]** **Incheckning (`CheckInDate`):** Kan bara sättas om `CheckInDate == null` (en redan incheckad vistelse kan inte checkas in igen). Sätts till `DateTime.Now`.
@@ -49,7 +50,7 @@ Regler märkta **[Domain]** kan valideras direkt i entiteten; regler märkta **[
 ### `Booking`
 
 - [x ] **[Domain]** `Email` får inte vara tom och måste ha giltigt e-postformat.
-- [ x] **[Domain]** `TotalPrice` måste vara `>= 0` och sparas som ögonblicksbild vid bokningstillfället (så framtida prisändringar på `RoomType` inte påverkar befintliga bokningar).
+- [x ] **[Domain]** `TotalPrice` är ett härlett värde (sparas inte i databasen) och räknas ut från bokningens `RoomToBooking`-rader (`Nights * PriceAtBooking`) samt eventuella tillägg.
 - [ ] **[Domain]** En bokning måste innehålla minst en kopplad `RoomToBooking`.
 - [ ] **[Domain]** `Status` har värdena `Confirmed`, `Completed` eller `Cancelled` (börjar som `Confirmed`).
 - [ ] **[Domain]** `IsPaid` stödjer förskottsbetalning; betalning valideras vid utcheckning och `Status` kan endast sättas till `Completed` när `IsPaid == true` (och utcheckning är genomförd).

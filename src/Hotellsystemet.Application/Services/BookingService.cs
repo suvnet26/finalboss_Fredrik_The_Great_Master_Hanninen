@@ -7,12 +7,14 @@ namespace Hotellsystemet.Application.Services;
 public class BookingService(
   IRoomRepository roomRepository,
   IBookingRepository bookingRepository,
-  IRoomToBookingRepository roomToBookingRepository
+  IRoomToBookingRepository roomToBookingRepository,
+  IRoomTypeRepository roomTypeRepository
 )
 {
   private readonly IRoomRepository _roomRepository = roomRepository;
   private readonly IBookingRepository _bookingRepository = bookingRepository;
   private readonly IRoomToBookingRepository _roomToBookingRepository = roomToBookingRepository;
+  private readonly IRoomTypeRepository _roomTypeRepository = roomTypeRepository;
 
   public (string, bool) CreateBooking(CreateBookingRequest request)
   {
@@ -53,12 +55,15 @@ public class BookingService(
         $"Cannot reserve room. There is no available rooms of roomTypeId: {request.RoomTypeId}"
       );
 
+    RoomType roomType =
+      _roomTypeRepository.GetById(request.RoomTypeId)
+      ?? throw new ArgumentException($"RoomType with id {request.RoomTypeId} could not be found");
+
     Booking booking = new(
       request.FirstName,
       request.LastName,
       request.PhoneNumber,
       request.Email,
-      totalPrice: 0m,
       isPaid: false,
       status: Status.Confirmed
     );
@@ -68,6 +73,7 @@ public class BookingService(
       roomId: availableRooms[0].Id,
       fromDate: request.FromDate,
       toDate: request.ToDate,
+      priceAtBooking: roomType.Price,
       checkInDate: null,
       checkOutDate: null
     );
